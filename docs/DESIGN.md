@@ -66,5 +66,5 @@ Checked against Vercel's Web Interface Guidelines:
 - labels on every control, `aria-live` on the ticket and the progress, and `role="alert"` on errors;
 - the layout stacks at 980 px and 600 px, and the ticket straightens on small screens.
 
-The 8 Playwright tests in `e2e/` drive this exact UI, including the stamp, the replay and the
+The 9 Playwright tests in `e2e/` drive this exact UI (desktop and a 360 px phone), including the stamp, the replay and the
 privacy check.
