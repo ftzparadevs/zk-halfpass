@@ -1,0 +1,182 @@
+
+== 0. Pre-flight: toolchain, identity, network protocol
+ℹ Caatinga Doctor
+
+ℹ ✓ Node.js 24.22.0
+ℹ ✓ Stellar CLI 23.0.1
+ℹ ✓ @stellar/stellar-sdk 16.4.1 (1 warning)
+ℹ   ! STELLAR_SDK_UNTESTED_VERSION: @stellar/stellar-sdk 16.4.1 is newer than the last-tested 16.0.1; binding output may differ.
+ℹ ✓ rustc 1.91.1 (ed61e7d7e 2025-11-07)
+ℹ ✓ wasm32v1-none target installed
+ℹ ✓ Project dependencies installed
+ℹ ✓ caatinga.config.ts found
+ℹ ✓ caatinga.artifacts.json found
+ℹ ✓ network testnet found
+ℹ ✓ source identity alice found
+
+ℹ Network: testnet (flag)
+
+ℹ Deploy coverage (testnet):
+ℹ ✓ verifier — CC4XNCSBJEGE7J5SQMUXXY2XBRUQZ53PI3SDSUQDPEIS4ZXYLONJWAIZ
+
+ℹ Bindings (testnet):
+ℹ ✓ verifier — bindings fresh
+
+ℹ Env sync (testnet) — .env.local:
+ℹ ✗ VITE_CAATINGA_NETWORK: env=(missing) expected=testnet
+ℹ   Run: npx ctg sync-env --network testnet
+ℹ ✗ VITE_CAATINGA_RPC_URL: env=(missing) expected=https://soroban-testnet.stellar.org
+ℹ   Run: npx ctg sync-env --network testnet
+ℹ ✗ VITE_CAATINGA_NETWORK_PASSPHRASE: env=(missing) expected=Test SDF Network ; September 2015
+ℹ   Run: npx ctg sync-env --network testnet
+
+ℹ Version matrix (minimum):
+ℹ   Stellar CLI: >= 23 (28 recommended)
+ℹ   @stellar/stellar-sdk: >= 13
+ℹ   soroban-sdk (from contract Cargo.toml):
+ℹ     verifier: 27.0.6
+
+ℹ ZK circuits:
+ℹ   main
+ℹ   Protocol required for verification: >= 27
+ℹ   testnet: protocol 30
+ℹ   mainnet: protocol unknown (RPC responded 522 <none>)
+
+ℹ Status: ready
+ℹ Production checklist: docs/production-readiness.md
+ℹ Known networks: testnet, mainnet
+
+== 1. Holders + issuer: credentials and the published Merkle tree (off-chain)
+issued 5 credentials
+root 38937437631670299181106872491174967971140007987411421016074993164418775939187
+web assets synced to public/
+
+== 2. Circuit: compile, dev ceremony, embed the verification key in the contract
+ℹ Network: testnet (config)
+⚠ `--embed-vk` writes contracts/verifier/src/vk.rs and enables the `verify_proof_embedded` entrypoint.
+⚠ The key is compiled into the contract: run `ctg build verifier` and `ctg upgrade verifier --source <admin>` (same contractId) before `ctg zk invoke <circuit> --embed-vk`. A verifier deployed without an upgrade entrypoint needs one `ctg deploy verifier --upgrade` (new contractId) instead.
+⚠ Prefer the dynamic VK flow (`verify_proof`) while the circuit is still changing; embedded VK suits a frozen circuit.
+ℹ Building circuit "main" with curve bls12381...
+ℹ Using cached circom v2.1.9
+ℹ Compiling /tmp/claude-1000/s/017725183113/scratchpad/clean/circuits/main.circom...
+ℹ Using cached snarkjs v0.7.5
+ℹ Using cached powers-of-tau (bls12-381, size 13)
+ℹ Running Groth16 trusted setup...
+✔ Built circuit "main"
+⚠ Single-party development trusted setup (network: testnet). Do not use on mainnet for production.
+⚠ New proving and verification keys were generated: re-run `ctg zk prove main` before invoking.
+ℹ Network: testnet (flag)
+ℹ Estimates for verifying circuit "main" with 4 public signal(s):
+ℹ   CPU:     54,740,000 / 400,000,000 insn (13.7%)
+ℹ   Memory:  294 KB / 40960 KB (0.7%)
+ℹ Verifier contract: verifier
+⚠ Estimates are fitted to testnet simulations of the Caatinga verifier and depend only on the public-signal count. Simulate the real call with `stellar contract invoke --send=no` (or scripts/zk-verify-benchmark.mjs) for exact numbers.
+web assets synced to public/
+
+== 3. Contract: build and deploy with Caatinga
+✔ Contract built: verifier
+ℹ   WASM: ./contracts/verifier/target/wasm32v1-none/release/verifier.wasm
+ℹ Network: testnet (flag)
+✔ Deploy complete
+
+ℹ [deployed] verifier
+ℹ   Contract ID: CA5B2NQBOMGLMPXETVCOT7BAHE7N6LW4UE5ZETTSLYQUJW5COZLFJU2X
+ℹ Artifacts updated: caatinga.artifacts.json
+Warning: @stellar/stellar-sdk 16.4.1 is newer than the last-tested 16.0.1; binding output may differ.
+  Pin @stellar/stellar-sdk to the last-tested version in package.json, or update Caatinga fixtures after validating generate output.
+
+✔ Bindings generated
+ℹ   verifier → ./src/bindings/verifier
+
+ℹ Next:
+ℹ   npm run dev
+
+== 4. Organizer: publish the issuer root and register every event
+ℹ Network: testnet (flag)
+✔ Invoke complete
+
+ℹ Contract: verifier
+ℹ Method: set_root
+
+ℹ null
+ℹ Network: testnet (flag)
+✔ Invoke complete
+
+ℹ Contract: verifier
+ℹ Method: create_event
+
+ℹ null
+ℹ Network: testnet (flag)
+✔ Invoke complete
+
+ℹ Contract: verifier
+ℹ Method: create_event
+
+ℹ null
+
+== 5. ana (student) proves locally; Caatinga verifies it; she claims
+circuits/input.json ready: ana @ event 1 (Forró Caatinga — Recife)
+ℹ Using cached snarkjs v0.7.5
+✔ Generated proof for circuit "main"
+ℹ Proof written to: .artifacts/zk/main/proof.json
+ℹ Network: testnet (flag)
+✔ Proof verified for circuit "main"
+
+ℹ Verifier: verifier
+ℹ Contract ID: CA5B2NQBOMGLMPXETVCOT7BAHE7N6LW4UE5ZETTSLYQUJW5COZLFJU2X
+ℹ Public signals: 13561367616232113121527032483714206859302609717628884891018151681111802034525, 38937437631670299181106872491174967971140007987411421016074993164418775939187, 1, 19661210
+✔ claim accepted: nullifier 13561367616232113121527032483714206859302609717628884891018151681111802034525
+recorded evidence/claims/2026-12-07T17-10-16-776Z-accepted.json
+
+== 6. Replaying the same proof -> #6 AlreadyClaimed
+✘ claim rejected by the contract: Error(Contract, #6) AlreadyClaimed
+recorded evidence/claims/2026-12-07T17-10-20-684Z-rejected.json
+
+== 7. Forging a public signal -> #7 InvalidProof
+tampering: nullifier += 1
+✘ claim rejected by the contract: Error(Contract, #7) InvalidProof
+recorded evidence/claims/2026-12-07T17-10-22-083Z-rejected.json
+
+== 8. joao (68) and lucia (exactly 60 on the event day) claim
+circuits/input.json ready: joao @ event 1 (Forró Caatinga — Recife)
+ℹ Using cached snarkjs v0.7.5
+✔ Generated proof for circuit "main"
+ℹ Proof written to: .artifacts/zk/main/proof.json
+✔ claim accepted: nullifier 46923410683789170860951948254441718830190905457414561370850548863933926332354
+recorded evidence/claims/2026-12-07T17-10-24-349Z-accepted.json
+circuits/input.json ready: lucia @ event 1 (Forró Caatinga — Recife)
+ℹ Using cached snarkjs v0.7.5
+✔ Generated proof for circuit "main"
+ℹ Proof written to: .artifacts/zk/main/proof.json
+✔ claim accepted: nullifier 49568801802637884732581989242109865131862140854877027093284528803141515006525
+recorded evidence/claims/2026-12-07T17-10-33-679Z-accepted.json
+
+== 9. maria (36) and pedro (60 one day too late) cannot even produce a proof
+circuits/input.json ready: maria @ event 1 (Forró Caatinga — Recife)
+✔ maria: witness generation refused (eligibility constraint)
+circuits/input.json ready: pedro @ event 1 (Forró Caatinga — Recife)
+✔ pedro: witness generation refused (eligibility constraint)
+
+== 10. On-chain state
+ℹ Network: testnet (flag)
+ℹ Using source identity "alice" (built-in default). Pass --source to override.
+✔ Read complete
+
+ℹ Contract: verifier
+ℹ Method: claims
+
+ℹ 3
+✔ Project: zk-halfpass
+
+ℹ Network: testnet (flag)
+ℹ CONTRACT  CONTRACT ID  WASM HASH  DEPLOYED  BINDINGS  DEPS
+ℹ ────────  ───────────  ─────────  ────────  ────────  ────
+ℹ verifier  CA5B2…JU2X   491b9cfb   ✓         fresh     —
+
+ℹ ZK circuits:
+ℹ   main: inputs changed
+ℹ     ceremony: dev single-party
+ℹ     `./circuits/input.json` changed since `ctg zk prove main` was last run.
+
+Every claim attempt above is recorded in evidence/claims/.
+Web app: npm run relayer  (terminal 1)  +  npm run dev  (terminal 2)

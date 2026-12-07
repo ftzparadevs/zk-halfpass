@@ -1,4 +1,4 @@
-# Threat model — Meia-Entrada ZK
+# Threat model: HalfPass
 
 ## Actors
 
@@ -7,7 +7,9 @@
 | **Holder** (student / senior) | untrusted | `secret` (never leaves the device), credential data |
 | **Issuer** (student union, city hall) | trusted to attest truthfully | registry `(idCommitment, birthDate, category)`, publishes the Merkle tree |
 | **Organizer / admin** | trusted for configuration | contract admin key: `set_root`, `create_event`, `upgrade` |
-| **Verifier contract** | trustless (code is public) | issuer root, event cutoffs, spent nullifiers, embedded VK |
+| **Verifier contract** | trustless (code is public) | issuer root, event cutoffs, spent nullifiers, claim counters, embedded VK |
+| **Relayer** | untrusted for integrity, trusted for liveness | a funded Stellar key that pays fees; sees proofs and public signals only |
+| **Web app** (served to the holder) | trusted to not exfiltrate the credential | runs the prover locally; the secret never goes into a request |
 | **Observer** (anyone reading the ledger / mempool) | adversarial | everything public on-chain |
 
 ## What a valid proof guarantees
@@ -47,6 +49,11 @@ Merkle path bit) make the 32-bit comparator and the path selection sound.
 | Pass my own verification key | `claim` ignores caller VKs; it only uses the VK compiled into the WASM (`--embed-vk`) | design; see `verify_proof` doc comment |
 | Non-eligible holder (36 y/o, 59 y/o non-student) | cannot build a witness, so no proof exists | `scripts/demo.sh` step 9 |
 | Unauthorized admin operations | `require_auth` on admin | `admin_ops_require_admin_auth`, template upgrade tests |
+| Turn 60 "one day late" / exact birthday | `birthDate <= cutoff` is inclusive: exactly 60 is accepted, 60 tomorrow is rejected | `test/circuit.test.ts` (`exactly60`, `oneDayShort`), demo holders lucia/pedro |
+| Issuer writes `birthDate = r−1` ("−1") or `category = 2` into a leaf | `Num2Bits(32)` / booleanity constraints fail | `test/circuit.test.ts` (range check, category) |
+| Relayer alters a proof or its signals | the pairing check fails (`#7`); the relayer can only drop or delay | design + `invalid_proof_*` tests |
+| Flood the relayer to burn its fees | shape validation, 32 KiB body cap, per-IP rate limit, free simulation before any submission (rejections cost nothing), per-nullifier in-flight lock | `test/relayer.test.ts` |
+| Double submission race (same proof twice at once) | relayer lock → `409`, and the contract nullifier makes it one per nullifier forever | `test/relayer.test.ts`, `replay_rejected` |
 
 ## Limitations and assumptions (read before production)
 
@@ -66,8 +73,10 @@ Merkle path bit) make the 32-bit comparator and the path selection sound.
 5. **Proof not bound to a recipient.** `claim` has no beneficiary, so an observer who copies a
    pending proof gains nothing except burning the holder's nullifier (griefing). If tickets are
    later delivered to an address, that address must become a public input of the circuit.
-6. **Metadata.** The submitting account is public. Use a relayer or fee-bump account so the
-   holder's wallet is not linked to the claim. The anonymity set equals the number of issued
+6. **Metadata.** The submitting account is public, which is why claims go through the relayer:
+   every claim is signed by the same relayer account, so the holder's wallet never appears. The
+   relayer still sees the holder's IP address and timing. Use Tor or a VPN, or run your own
+   relayer, if that matters. The anonymity set equals the number of issued
    credentials (4 in the demo; up to 2^8 = 256 with `DEPTH = 8`; raise `DEPTH` for real use. The
    prover cost grows, the on-chain cost does not, since there are always 4 public signals).
 7. **Date encoding.** `YYYYMMDD` integers compare correctly as dates. The circuit does not check
@@ -77,3 +86,15 @@ Merkle path bit) make the 32-bit comparator and the path selection sound.
 9. **Nullifier storage.** Nullifiers are persistent entries extended to about 1 year of TTL.
    Archived entries stay restorable (they are not deleted), so a late replay still collides once
    restored.
+10. **Relayer trust.** The relayer cannot forge, alter or redirect a claim. It can censor (refuse
+    or delay a submission) and it holds a hot key that pays fees. Anyone can run one: the relayer
+    is stateless, and it reads the contract ID from `caatinga.artifacts.json`. Holders can also
+    submit directly with `ctg invoke verifier.claim`. The key is loaded from the Stellar CLI
+    keystore (`RELAYER_IDENTITY`) or `RELAYER_SECRET`, and is never written to disk by the app
+    or committed.
+11. **Web app integrity.** The prover runs in the page, so a malicious page could read the
+    credential. Serve the app from a trusted origin (or run it locally, as in the demo). Pin
+    `main.wasm`, `circuit_final.zkey` and `verification_key.json` by hash. Local verification
+    against the contract's VK detects a wrong zkey, but not a page that exfiltrates the
+    credential. The credential file lives on the holder's disk, and the demo holders served under
+    `/demo-wallets` exist for the testnet demo only (gitignored, never deployed).

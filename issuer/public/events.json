@@ -8,5 +8,15 @@
     "name": "São João Antecipado — Caruaru",
     "date": 20261219,
     "cutoff": 19661219
+  },
+  "3": {
+    "name": "Réveillon Sertanejo — Fortaleza",
+    "date": 20261231,
+    "cutoff": 19661231
+  },
+  "4": {
+    "name": "Festival de Inverno — Garanhuns",
+    "date": 20270115,
+    "cutoff": 19670115
   }
 }
