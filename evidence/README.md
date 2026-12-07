@@ -51,6 +51,8 @@ still spent): [`upgrade-v1-to-v2.txt`](upgrade-v1-to-v2.txt).
 | ana, event 3 ✔ | **web app, redesigned UI** | `ebfe0e73949913f13a5e362f6899be704459577853ae433ebd39946705ebe0bc` |
 | lucia, event 3 ✔ (README screenshot) | **web app, redesigned UI** | `6268ed8e9c5ed34e9268581a4a3d1241c1d1a1a8bc54a3b6764e93e5f97384cd` |
 | ana, event 5 ✔ (README screenshot, redesigned UI) | **web app, redesigned UI** | `087ea0000100e8d1e1fa5129230f6852e3126f38adb2421c238e051e60b2ca4c` |
+| joao, event 3 ✔ (first take of the demo video) | **web app, recorded in headed Chrome** | `5efd9a4ab6737ac9984d18d9127bc111f841d8ebea7db8bb5fe58bf1647c1c31` |
+| joao, event 5 ✔ (demo video: forged `#7` → accepted → replay `#6`) | **web app, recorded in headed Chrome** | `9da6a88869b5a2b34e43df250170af81c842c4c45f13b9492b512960de320c3f` |
 
 Events 3, 4 and 5 were registered with `ctg invoke verifier.create_event` for the demo video and screenshots.
 Relayer log (JSON lines, public data only): [`relayer.log`](relayer.log).

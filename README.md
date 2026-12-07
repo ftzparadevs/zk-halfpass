@@ -203,7 +203,7 @@ Demo holders for event 1 (10 Dec 2026; seniors must be born on or before 10 Dec 
 | Use Caatinga's ZK workflow (`ctg zk init`, `ctg zk build`) | Scaffolded with `ctg zk init`. Uses `zk build --embed-vk`, `zk prove`, `zk invoke`, `estimate verify`, `build`, `deploy`, `upgrade`, `invoke`/`read`, `generate`, `status`, `doctor` ([`scripts/demo.sh`](scripts/demo.sh)) |
 | Original circuit | [`circuits/main.circom`](circuits/main.circom): Merkle membership + an eligibility OR-gate + a per-event nullifier + range checks |
 | Verifier deployed to testnet with Caatinga | `ctg deploy verifier`, then `ctg upgrade verifier`. The ID is in [`caatinga.artifacts.json`](caatinga.artifacts.json) |
-| Valid proof accepted, invalid proof rejected on-chain | 18 accepted `claim` txs. The deployed contract rejected `#7`, `#6` and `#5` ([`evidence/`](evidence/README.md)) |
+| Valid proof accepted, invalid proof rejected on-chain | 20 accepted `claim` txs. The deployed contract rejected `#7`, `#6` and `#5` ([`evidence/`](evidence/README.md)) |
 | Threat model | [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) |
 | Repo with circuit, verifier and proof scripts | [`circuits/`](circuits/), [`contracts/verifier/`](contracts/verifier/src/lib.rs), [`scripts/halfpass.ts`](scripts/halfpass.ts), [`src/lib/prover.ts`](src/lib/prover.ts) |
 | Reproducible deployment instructions | [Quickstart](#quickstart), verified from a clean clone ([log](evidence/clean-clone-demo.log)) |
