@@ -28,7 +28,9 @@ hp sync-web
 
 step "3. Contract: build and deploy with Caatinga"
 npx ctg build verifier
-npx ctg deploy verifier --network "$NET" --source "$SOURCE"
+# --force: always a NEW contract ID. Without it ctg skips contracts already in
+# caatinga.artifacts.json, and the next steps would hit that existing contract.
+npx ctg deploy verifier --network "$NET" --source "$SOURCE" --force
 
 step "4. Organizer: publish the issuer root and register every event"
 ROOT=$(node -p 'require("./issuer/public/tree.json").root')
