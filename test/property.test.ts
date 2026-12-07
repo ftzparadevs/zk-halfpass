@@ -66,7 +66,10 @@ before(async () => {
   const js = path.join(PROJECT_ROOT, ".artifacts/zk/main/main_js");
   const cjs = path.join(mkdtempSync(path.join(tmpdir(), "halfpass-")), "witness_calculator.cjs");
   copyFileSync(path.join(js, "witness_calculator.js"), cjs);
-  calc = await createRequire(import.meta.url)(cjs)(readFileSync(path.join(js, "main.wasm")));
+  // Depending on the Node/tsx version, require() of a .cjs returns the function or { default }.
+  const mod = createRequire(import.meta.url)(cjs);
+  const builder = typeof mod === "function" ? mod : mod.default;
+  calc = await builder(readFileSync(path.join(js, "main.wasm")));
 
   for (let i = 0; i < EVENTS; i++) {
     const date = randomDate(2026, 2040);
