@@ -15,3 +15,5 @@ circuits/input.json
 .artifacts/hasher/hasher_js/generate_witness.js
 public/zk/
 public/issuer/
+test-results/
+playwright-report/

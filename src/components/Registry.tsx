@@ -1,5 +1,5 @@
 import { explorer, type ChainState, type ClaimRecord } from "../lib/api";
-import { ago, short } from "../lib/format";
+import { ago, short, ticketCode } from "../lib/format";
 
 export function Registry({ state, claims, highlight }: { state: ChainState | null; claims: ClaimRecord[] | null; highlight?: string }) {
   const name = (id: number) => state?.events.find((e) => e.id === id)?.name ?? `Event ${id}`;
@@ -21,7 +21,10 @@ export function Registry({ state, claims, highlight }: { state: ChainState | nul
       <ol className="registry__list">
         {(claims ?? []).map((c) => (
           <li key={c.nullifier} className={c.nullifier === highlight ? "is-new" : undefined}>
-            <div className="registry__event">{name(c.eventId)}</div>
+            <div className="registry__event">
+              {name(c.eventId)}
+              <span className="registry__code mono">{ticketCode(c.nullifier)}</span>
+            </div>
             <div className="registry__row">
               <span className="mono" title={c.nullifier}>
                 nullifier {short(c.nullifier, 10, 6)}

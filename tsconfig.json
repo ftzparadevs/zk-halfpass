@@ -30,7 +30,9 @@
     "shared",
     "scripts",
     "relayer",
-    "test"
+    "test",
+    "e2e",
+    "playwright.config.ts"
   ],
   "references": []
 }

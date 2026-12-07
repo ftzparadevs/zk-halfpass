@@ -31,8 +31,20 @@ jobs:
       - name: Typecheck
         run: npx tsc --noEmit
 
-      - name: Core, circuit and relayer tests
+      - name: Core, circuit, property, relayer and UI-logic tests
         run: npx tsx --test test/*.test.ts
 
       - name: Web app builds
         run: npx vite build
+
+      - name: Issue demo credentials (no circom needed, Poseidon wasm is committed)
+        run: npm run halfpass -- issue
+
+      - name: End-to-end tests in Chrome (in-page proving, mocked relayer with Groth16 check)
+        run: npx playwright test
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-traces
+          path: test-results/

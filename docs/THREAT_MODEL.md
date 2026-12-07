@@ -53,6 +53,9 @@ Merkle path bit) make the 32-bit comparator and the path selection sound.
 | Issuer writes `birthDate = r−1` ("−1") or `category = 2` into a leaf | `Num2Bits(32)` / booleanity constraints fail | `test/circuit.test.ts` (range check, category) |
 | Relayer alters a proof or its signals | the pairing check fails (`#7`); the relayer can only drop or delay | design + `invalid_proof_*` tests |
 | Flood the relayer to burn its fees | shape validation, 32 KiB body cap, per-IP rate limit, free simulation before any submission (rejections cost nothing), per-nullifier in-flight lock | `test/relayer.test.ts` |
+| Web app leaks the credential over the network | the proof is computed in the page; only `proof` + 4 public signals are sent | `e2e/claim.spec.ts` (privacy: every request URL and body is inspected) |
+| Circuit and specification drift apart (off-by-one on the birthday) | differential test over 384 seeded cases around the cutoff | `test/property.test.ts` |
+| Admin registers a forged root or cutoff to fit an old proof | the pairing binds every signal, so the proof still fails | `pairing_binds_root_and_cutoff_even_if_the_admin_registers_them` |
 | Double submission race (same proof twice at once) | relayer lock → `409`, and the contract nullifier makes it one per nullifier forever | `test/relayer.test.ts`, `replay_rejected` |
 
 ## Limitations and assumptions (read before production)

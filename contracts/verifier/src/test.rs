@@ -474,4 +474,126 @@ mod claim {
         assert!(cpu < 100_000_000, "cpu {cpu}");
         assert!(mem < 40 * 1024 * 1024, "mem {mem}");
     }
+
+    #[test]
+    fn each_public_signal_is_checked_by_the_right_layer() {
+        // +1 on each signal: the contract's own checks catch root/event/cutoff
+        // before the pairing; the nullifier is only caught by the proof.
+        let env = Env::default();
+        let c = setup(&env);
+        let p = proof(&env, ANA_PROOF);
+        let want = [
+            Groth16Error::InvalidProof,
+            Groth16Error::WrongRoot,
+            Groth16Error::UnknownEvent,
+            Groth16Error::WrongCutoff,
+        ];
+        for (i, err) in want.iter().enumerate() {
+            let mut s = signals(&env, ANA_PUBLIC);
+            let bumped = env.crypto().bls12_381().fr_add(&s.get(i as u32).unwrap(), &fr(&env, "1"));
+            s.set(i as u32, bumped);
+            assert_eq!(c.try_claim(&p, &s), Err(Ok(*err)), "signal {i}");
+        }
+        assert_eq!(c.claims(&EVENT_ID), 0);
+    }
+
+    #[test]
+    fn pairing_binds_root_and_cutoff_even_if_the_admin_registers_them() {
+        // A malicious or mistaken admin who registers the forged values still
+        // cannot make the old proof verify: the proof binds every signal.
+        let env = Env::default();
+        let c = setup(&env);
+        let p = proof(&env, ANA_PROOF);
+        let mut s = signals(&env, ANA_PUBLIC);
+        let new_root = env.crypto().bls12_381().fr_add(&s.get(1).unwrap(), &fr(&env, "1"));
+        c.set_root(&new_root.to_u256());
+        s.set(1, new_root);
+        assert_eq!(c.try_claim(&p, &s), Err(Ok(Groth16Error::InvalidProof)));
+
+        let mut s = signals(&env, ANA_PUBLIC);
+        c.set_root(&s.get(1).unwrap().to_u256());
+        c.create_event(&EVENT_ID, &(CUTOFF + 1));
+        s.set(3, fr(&env, "19661211"));
+        assert_eq!(c.try_claim(&p, &s), Err(Ok(Groth16Error::InvalidProof)));
+    }
+
+    #[test]
+    fn mixing_points_from_two_valid_proofs_is_rejected() {
+        let env = Env::default();
+        let c = setup(&env);
+        let (ana, joao) = (proof(&env, ANA_PROOF), proof(&env, JOAO_PROOF));
+        let s = signals(&env, ANA_PUBLIC);
+        let mixes = [
+            Proof { a: joao.a.clone(), b: ana.b.clone(), c: ana.c.clone() },
+            Proof { a: ana.a.clone(), b: joao.b.clone(), c: ana.c.clone() },
+            Proof { a: ana.a.clone(), b: ana.b.clone(), c: joao.c.clone() },
+            Proof { a: ana.c.clone(), b: ana.b.clone(), c: ana.a.clone() },
+        ];
+        for (i, m) in mixes.iter().enumerate() {
+            assert_eq!(c.try_claim(m, &s), Err(Ok(Groth16Error::InvalidProof)), "mix {i}");
+        }
+        // The genuine proof still works afterwards: failures wrote nothing.
+        c.claim(&ana, &s);
+    }
+
+    #[test]
+    fn nullifier_survives_root_rotation() {
+        // Re-issuing credentials (new root) must not re-open spent nullifiers.
+        let env = Env::default();
+        let c = setup(&env);
+        let (p, s) = (proof(&env, ANA_PROOF), signals(&env, ANA_PUBLIC));
+        c.claim(&p, &s);
+        let root = s.get(1).unwrap().to_u256();
+        c.set_root(&U256::from_u32(&env, 7));
+        c.set_root(&root);
+        assert_eq!(c.try_claim(&p, &s), Err(Ok(Groth16Error::AlreadyClaimed)));
+        assert_eq!(c.claims(&EVENT_ID), 1);
+    }
+
+    #[test]
+    fn spent_nullifier_ttl_is_extended() {
+        use soroban_sdk::testutils::storage::Persistent as _;
+        let env = Env::default();
+        let c = setup(&env);
+        let n = c.claim(&proof(&env, ANA_PROOF), &signals(&env, ANA_PUBLIC));
+        let ttl = env.as_contract(&c.address, || {
+            env.storage().persistent().get_ttl(&crate::DataKey::Nullifier(n.clone()))
+        });
+        // get_ttl counts the current ledger, so a fresh extension reads NULLIFIER_TTL - 1 (~1 year).
+        assert!(ttl >= crate::NULLIFIER_TTL - 1, "ttl {ttl}");
+    }
+
+    #[test]
+    fn event_ids_cover_the_full_u32_range() {
+        let env = Env::default();
+        let c = setup(&env);
+        for id in [0u32, 1, u32::MAX] {
+            assert_eq!(c.event_cutoff(&id), if id == EVENT_ID { Some(CUTOFF) } else { None });
+            c.create_event(&id, &19700101);
+            assert_eq!(c.event_cutoff(&id), Some(19700101));
+            assert_eq!(c.claims(&id), 0);
+        }
+    }
+
+    #[test]
+    fn reads_are_free_of_auth_and_default_sensibly() {
+        let env = Env::default();
+        let c = create_client(&env);
+        assert_eq!(c.root(), None);
+        assert_eq!(c.event_cutoff(&1), None);
+        assert_eq!(c.claims(&1), 0);
+        assert!(!c.is_claimed(&U256::from_u32(&env, 1)));
+        assert!(env.auths().is_empty());
+    }
+
+    #[test]
+    fn claim_without_root_is_rejected() {
+        let env = Env::default();
+        let admin = Address::generate(&env);
+        let c = Groth16VerifierClient::new(&env, &env.register(Groth16Verifier {}, (admin,)));
+        assert_eq!(
+            c.try_claim(&proof(&env, ANA_PROOF), &signals(&env, ANA_PUBLIC)),
+            Err(Ok(Groth16Error::RootNotSet))
+        );
+    }
 }
