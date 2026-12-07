@@ -25,7 +25,7 @@ contract, once per person per event.
 [Testing](docs/TESTING.md) ·
 [Friction log](docs/FRICTION_LOG.md)
 
-<img src="docs/screenshot.png" alt="HalfPass: a proof generated in the browser, an accepted claim with its anonymous ticket, and the public claim registry" width="920">
+<img src="docs/screenshot-ticket.png" alt="HalfPass: a proof made in the browser and the live paper ticket, stamped MEIA once the Soroban contract accepted the claim" width="920">
 
 </div>
 
@@ -118,7 +118,7 @@ sequenceDiagram
 | **Web app** ([`src/`](src/)) | It proves locally, verifies with the contract's VK, shows exactly what becomes public, and reads the contract with no wallet via `@caatinga/client`. |
 
 Details: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · relayer endpoints:
-[`docs/API.md`](docs/API.md).
+[`docs/API.md`](docs/API.md) · interface design: [`docs/DESIGN.md`](docs/DESIGN.md) · full page: [`docs/screenshot.png`](docs/screenshot.png).
 
 | Error | Meaning |
 | --- | --- |
@@ -203,7 +203,7 @@ Demo holders for event 1 (10 Dec 2026; seniors must be born on or before 10 Dec 
 | Use Caatinga's ZK workflow (`ctg zk init`, `ctg zk build`) | Scaffolded with `ctg zk init`. Uses `zk build --embed-vk`, `zk prove`, `zk invoke`, `estimate verify`, `build`, `deploy`, `upgrade`, `invoke`/`read`, `generate`, `status`, `doctor` ([`scripts/demo.sh`](scripts/demo.sh)) |
 | Original circuit | [`circuits/main.circom`](circuits/main.circom): Merkle membership + an eligibility OR-gate + a per-event nullifier + range checks |
 | Verifier deployed to testnet with Caatinga | `ctg deploy verifier`, then `ctg upgrade verifier`. The ID is in [`caatinga.artifacts.json`](caatinga.artifacts.json) |
-| Valid proof accepted, invalid proof rejected on-chain | 17 accepted `claim` txs. The deployed contract rejected `#7`, `#6` and `#5` ([`evidence/`](evidence/README.md)) |
+| Valid proof accepted, invalid proof rejected on-chain | 18 accepted `claim` txs. The deployed contract rejected `#7`, `#6` and `#5` ([`evidence/`](evidence/README.md)) |
 | Threat model | [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) |
 | Repo with circuit, verifier and proof scripts | [`circuits/`](circuits/), [`contracts/verifier/`](contracts/verifier/src/lib.rs), [`scripts/halfpass.ts`](scripts/halfpass.ts), [`src/lib/prover.ts`](src/lib/prover.ts) |
 | Reproducible deployment instructions | [Quickstart](#quickstart), verified from a clean clone ([log](evidence/clean-clone-demo.log)) |
@@ -250,7 +250,7 @@ scripts/halfpass.ts               issuer / organizer / holder CLI      scripts/d
 relayer/                          app.ts (HTTP, tested) + server.ts (Stellar via generated bindings)
 src/                              React app: in-browser prover, claim flow, ticket, public registry
 test/  e2e/                       unit, circuit, property, relayer, UI · Playwright end-to-end
-docs/                             ARCHITECTURE · API · TESTING · THREAT_MODEL · FRICTION_LOG · VIDEO_SCRIPT
+docs/                             ARCHITECTURE · API · DESIGN · TESTING · THREAT_MODEL · FRICTION_LOG · VIDEO_SCRIPT
 evidence/                         every testnet tx, upgrade before/after, clean-clone log, claim records
 caatinga.config.ts · caatinga.artifacts.json · .artifacts/zk/main/   Caatinga config, deployments, circuit artifacts
 ```

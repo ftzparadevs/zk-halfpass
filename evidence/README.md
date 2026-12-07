@@ -50,8 +50,9 @@ still spent): [`upgrade-v1-to-v2.txt`](upgrade-v1-to-v2.txt).
 | pedro, event 4 ✔ (README screenshot run) | **web app, redesigned UI** | `efc1bc1eae19c11065cf0cfee91b26182cc4ba52415389ef0ef5fee0ab4ca9f2` |
 | ana, event 3 ✔ | **web app, redesigned UI** | `ebfe0e73949913f13a5e362f6899be704459577853ae433ebd39946705ebe0bc` |
 | lucia, event 3 ✔ (README screenshot) | **web app, redesigned UI** | `6268ed8e9c5ed34e9268581a4a3d1241c1d1a1a8bc54a3b6764e93e5f97384cd` |
+| ana, event 5 ✔ (README screenshot, redesigned UI) | **web app, redesigned UI** | `087ea0000100e8d1e1fa5129230f6852e3126f38adb2421c238e051e60b2ca4c` |
 
-Events 3 and 4 were registered with `ctg invoke verifier.create_event` for the demo video.
+Events 3, 4 and 5 were registered with `ctg invoke verifier.create_event` for the demo video and screenshots.
 Relayer log (JSON lines, public data only): [`relayer.log`](relayer.log).
 
 Rejections, all returned by the deployed contract:

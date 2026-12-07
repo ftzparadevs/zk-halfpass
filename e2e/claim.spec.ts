@@ -75,10 +75,10 @@ test.afterAll(async () => {
 test("landing page shows the live contract, events and how it works", async ({ page }) => {
   await mockRelayer(page);
   await page.goto("/");
-  await expect(page.getByTestId("network-status")).toHaveText(/testnet · contract v2/);
-  await expect(page.getByRole("heading", { name: /Prove your right to a meia-entrada/ })).toBeVisible();
+  await expect(page.getByTestId("network-status")).toHaveText(/Live on testnet, contract v2/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Half price.*No ID at the door/);
   await expect(page.getByLabel("Event").locator("option")).toHaveCount(Object.keys(EVENTS).length);
-  await expect(page.getByText("Soroban verifies")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What the blockchain knows" })).toBeVisible();
   await expect(claimButton(page)).toBeDisabled();
 });
 
@@ -88,15 +88,15 @@ test("student proves in the browser, the claim is accepted and appears in the re
   await pick(page, "ana", 1);
   await expect(page.getByTestId("precheck")).toHaveText(/eligible as a student/);
   await proveButton(page).click();
-  await expect(page.getByTestId("proof")).toContainText("valid", { timeout: 30_000 });
+  await expect(page.getByTestId("proof")).toContainText("Valid proof", { timeout: 30_000 });
   await expect(page.getByTestId("proof")).toContainText("against the contract VK");
   await claimButton(page).click();
   const ticket = page.getByTestId("ticket");
   await expect(ticket).toContainText("Accepted by the Soroban contract");
-  await expect(ticket).toContainText(EVENTS["1"].name);
+  await expect(ticket).toContainText(EVENTS["1"].name.split(" — ")[0]);
   expect(relayer.spent.size).toBe(1);
-  const code = (await ticket.locator(".ticket__stub strong").innerText()).trim();
-  await expect(page.locator(".registry__list li").first()).toContainText(code);
+  const code = (await page.getByTestId("ticket-code").innerText()).trim();
+  await expect(page.getByTestId("registry-row").first()).toContainText(code);
   await expect(page.getByTestId("step-4")).toHaveClass(/step--done/);
 });
 
@@ -119,6 +119,7 @@ test("forged nullifier is rejected with InvalidProof, then the honest claim pass
 
   await claimButton(page).click();
   await expect(page.getByTestId("rejection")).toContainText("Error #6 AlreadyClaimed");
+  await expect(page.getByTestId("ticket"), "the ticket already granted stays valid").toBeVisible();
   expect(relayer.spent.size).toBe(1);
 });
 
@@ -140,9 +141,9 @@ test("age boundary: pedro turns 60 the day after event 1, but is 60 by event 3",
   await expect(page.getByTestId("proof-error")).toBeVisible({ timeout: 30_000 });
   await page.getByLabel("Event").selectOption("3");
   await proveButton(page).click();
-  await expect(page.getByTestId("proof")).toContainText("valid", { timeout: 30_000 });
+  await expect(page.getByTestId("proof")).toContainText("Valid proof", { timeout: 30_000 });
   await claimButton(page).click();
-  await expect(page.getByTestId("ticket")).toContainText(EVENTS["3"].name);
+  await expect(page.getByTestId("ticket")).toContainText(EVENTS["3"].name.split(" — ")[0]);
 });
 
 test("privacy: the secret, birth date and category never leave the browser", async ({ page }) => {
@@ -190,5 +191,5 @@ test("a malformed credential file is refused with a clear message", async ({ pag
 test("relayer offline is reported, not hidden", async ({ page }) => {
   await mockRelayer(page, { offline: true });
   await page.goto("/");
-  await expect(page.getByTestId("network-status")).toHaveText(/relayer offline/);
+  await expect(page.getByTestId("network-status")).toHaveText(/Relayer offline/);
 });

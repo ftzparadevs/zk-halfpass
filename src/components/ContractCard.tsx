@@ -4,30 +4,27 @@ import { formatDate, short } from "../lib/format";
 export function ContractCard({ state, error }: { state: ChainState | null; error: string | null }) {
   if (error) {
     return (
-      <section className="card">
-        <p className="eyebrow">Contract</p>
+      <aside className="contract">
+        <h3>The contract</h3>
         <p className="alert alert--error">{error}</p>
-      </section>
+      </aside>
     );
   }
-  if (!state) return <section className="card skeleton" aria-busy="true" />;
+  if (!state) return <aside className="contract contract--loading" aria-busy="true" />;
   const link = explorer(state.network);
   return (
-    <section className="card" aria-labelledby="contract-title">
-      <header className="card__head">
-        <div>
-          <p className="eyebrow">Soroban contract · deployed with Caatinga</p>
-          <h2 id="contract-title">Verifier v{state.version}</h2>
-        </div>
-        <span className="pill pill--ok">{state.network}</span>
-      </header>
-      <dl className="facts">
-        <dt>Contract ID</dt>
+    <aside className="contract" aria-labelledby="contract-title">
+      <h3 id="contract-title">The contract</h3>
+      <p>Deployed and upgraded with Caatinga. The verification key is compiled into it, so nobody can swap it.</p>
+      <dl className="contract__facts">
+        <dt>Address</dt>
         <dd>
           <a className="mono" href={link.contract(state.contractId)} target="_blank" rel="noreferrer">
-            {short(state.contractId, 8, 6)} ↗
+            {short(state.contractId, 6, 6)}
           </a>
         </dd>
+        <dt>Version</dt>
+        <dd>v{state.version}</dd>
         {state.wasmHash ? (
           <>
             <dt>WASM hash</dt>
@@ -35,30 +32,36 @@ export function ContractCard({ state, error }: { state: ChainState | null; error
           </>
         ) : null}
         <dt>Issuer root</dt>
-        <dd className="mono" title={state.root ?? ""}>{state.root ? short(state.root, 10, 6) : "not set"}</dd>
+        <dd className="mono" title={state.root ?? ""}>
+          {state.root ? short(state.root, 8, 6) : "not set"}
+        </dd>
         <dt>Proof system</dt>
-        <dd>Groth16 · BLS12-381 · embedded VK</dd>
+        <dd>Groth16 on BLS12-381</dd>
       </dl>
-      <table className="events">
+      <table className="contract__events">
+        <caption>Events and their age rule</caption>
         <thead>
           <tr>
-            <th>Event</th>
-            <th>Date</th>
-            <th>Seniors born by</th>
-            <th>Claims</th>
+            <th scope="col">Event</th>
+            <th scope="col">60+ if born by</th>
+            <th scope="col" className="num">
+              Claims
+            </th>
           </tr>
         </thead>
         <tbody>
           {state.events.map((e) => (
             <tr key={e.id}>
-              <td>{e.name}</td>
-              <td>{formatDate(e.date)}</td>
+              <td>
+                {e.name.split(" — ")[0]}
+                <span>{formatDate(e.date)}</span>
+              </td>
               <td>{e.onchainCutoff ? formatDate(e.onchainCutoff) : <span className="warn">not on-chain</span>}</td>
               <td className="num">{e.claims}</td>
             </tr>
           ))}
         </tbody>
       </table>
-    </section>
+    </aside>
   );
 }

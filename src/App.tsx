@@ -4,11 +4,21 @@ import { ContractCard } from "./components/ContractCard";
 import { Registry } from "./components/Registry";
 import { explorer, fetchClaims, fetchState, type ChainState, type ClaimRecord } from "./lib/api";
 
-const HOW = [
-  { icon: "🏛️", title: "Issuer attests", text: "A student union or city hall adds a hashed credential to a Merkle tree and publishes only the root." },
-  { icon: "🔐", title: "You prove, privately", text: "Your browser proves “I am in the tree and I am a student or 60+”, with no name, no birth date and no category." },
-  { icon: "⛓️", title: "Soroban verifies", text: "The contract checks the Groth16 proof on-chain and burns a nullifier, so each person gets one ticket per event." },
-];
+/** Festa junina pennant string: the one decorative flourish, drawn once across the top. */
+function Bandeirinhas() {
+  const colors = ["#C2372B", "#F1D27A", "#4E9A5B", "#3E6FB0", "#E58A3A"];
+  const n = 36;
+  return (
+    <svg className="bandeirinhas" viewBox={`0 0 ${n * 40} 34`} preserveAspectRatio="none" aria-hidden="true">
+      <path d={`M0 4 Q ${n * 20} 14 ${n * 40} 4`} stroke="#F3EBDD" strokeOpacity="0.35" fill="none" />
+      {Array.from({ length: n }, (_, i) => {
+        const x = i * 40 + 6;
+        const y = 4 + 10 * (1 - ((2 * (i + 0.5)) / n - 1) ** 2) * 0.9;
+        return <path key={i} d={`M${x} ${y} L${x + 28} ${y} L${x + 14} ${y + 22} Z`} fill={colors[i % colors.length]} />;
+      })}
+    </svg>
+  );
+}
 
 export default function App() {
   const [state, setState] = useState<ChainState | null>(null);
@@ -43,87 +53,64 @@ export default function App() {
   // The registry (claimed events, v1 included) is the public record; counters are the fallback.
   const totalClaims = claims?.length ?? state?.events.reduce((n, e) => n + e.claims, 0);
 
-  return (
-    <div className="app">
-      <header className="topbar">
-        <div className="brand">
-          <span className="brand__mark" aria-hidden>
-            ½
-          </span>
-          <div>
-            <h1>HalfPass</h1>
-            <p>Anonymous half-price tickets on Stellar</p>
-          </div>
-        </div>
-        <nav className="topbar__meta" aria-label="Status">
-          <span className={`status ${state ? "status--live" : stateError ? "status--down" : ""}`} data-testid="network-status">
-            <span className="status__dot" aria-hidden />
-            {state ? `${state.network} · contract v${state.version}` : stateError ? "relayer offline" : "connecting…"}
-          </span>
-          {state ? (
-            <a className="pill" href={explorer(state.network).contract(state.contractId)} target="_blank" rel="noreferrer">
-              View contract ↗
-            </a>
-          ) : null}
-        </nav>
-      </header>
-
-      <section className="hero">
-        <p className="eyebrow">Zero-knowledge · Soroban · built with Caatinga</p>
-        <h2>
-          Prove your right to a <em>meia-entrada</em>.
-          <br />
-          Reveal nothing else.
-        </h2>
-        <p className="hero__lead">
-          In Brazil, students and people aged 60+ pay half price for culture and events. Today that means showing an ID with
-          your name, tax number, birth date and school. HalfPass replaces it with a zero-knowledge proof that a Soroban contract
-          verifies on-chain, once per person per event.
+  const intro = (
+    <section className="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">
+        Half price.
+        <br />
+        No ID at the door.
+      </h1>
+      <p className="hero__lead">
+        In Brazil, students and people over 60 have a legal right to pay half for concerts, cinema and festivals: the{" "}
+        <i lang="pt-BR">meia-entrada</i>. Today you prove it by handing over an ID with your name, tax number and birth date.
+      </p>
+      <p className="hero__lead">
+        HalfPass proves the right and nothing else. Your browser makes a zero-knowledge proof, and a Stellar smart contract checks
+        it, once per person per event.
+      </p>
+      {totalClaims ? (
+        <p className="hero__proof">
+          <strong>{totalClaims}</strong> tickets claimed on Stellar testnet so far, with no personal data on-chain.
         </p>
-        <ul className="stats" aria-label="Key facts">
-          <li>
-            <strong>~0.6 s</strong>
-            <span>proof in your browser</span>
-          </li>
-          <li>
-            <strong>0</strong>
-            <span>personal data on-chain</span>
-          </li>
-          <li>
-            <strong>1</strong>
-            <span>ticket per person per event</span>
-          </li>
-          <li>
-            <strong>{totalClaims ?? "–"}</strong>
-            <span>claims verified on testnet</span>
-          </li>
-        </ul>
-      </section>
+      ) : null}
+    </section>
+  );
 
-      <section className="how" aria-label="How it works">
-        {HOW.map((h, i) => (
-          <div className="how__item" key={h.title}>
-            <span className="how__icon" aria-hidden>
-              {h.icon}
+  return (
+    <>
+      <a className="skip" href="#claim">
+        Skip to the claim
+      </a>
+      <Bandeirinhas />
+      <div className="app">
+        <header className="topbar">
+          <a className="brand" href="/" aria-label="HalfPass home">
+            <span className="brand__mark" aria-hidden="true">
+              ½
             </span>
-            <div>
-              <h3>
-                <span className="how__n">{i + 1}</span> {h.title}
-              </h3>
-              <p>{h.text}</p>
-            </div>
+            HalfPass
+          </a>
+          <div className="topbar__meta">
+            <span className={`status ${state ? "status--live" : stateError ? "status--down" : ""}`} data-testid="network-status" role="status">
+              <span className="status__dot" aria-hidden="true" />
+              {state ? `Live on ${state.network}, contract v${state.version}` : stateError ? "Relayer offline. Start it with npm run relayer." : "Connecting…"}
+            </span>
+            {state ? (
+              <a className="topbar__link" href={explorer(state.network).contract(state.contractId)} target="_blank" rel="noreferrer">
+                View contract
+              </a>
+            ) : null}
           </div>
-        ))}
-      </section>
+        </header>
 
-      <main className="grid">
-        <div className="col">
+        <main>
           <ClaimFlow
             state={state}
+            intro={intro}
             onClaimed={(claim) => {
               setHighlight(claim.nullifier);
-              setState((st) =>
-                st && { ...st, events: st.events.map((e) => (e.id === claim.eventId ? { ...e, claims: e.claims + 1 } : e)) }
+              setState(
+                (st) => st && { ...st, events: st.events.map((e) => (e.id === claim.eventId ? { ...e, claims: e.claims + 1 } : e)) }
               );
               // Show it at once; the relayer's next answer (indexed events) confirms it.
               setClaims((c) => (c?.some((x) => x.nullifier === claim.nullifier) ? c : [claim, ...(c ?? [])]));
@@ -131,22 +118,28 @@ export default function App() {
               setTimeout(() => void refresh(), 8000);
             }}
           />
-        </div>
-        <div className="col col--sticky">
-          <ContractCard state={state} error={stateError} />
-          <Registry state={state} claims={claims} highlight={highlight} />
-        </div>
-      </main>
 
-      <footer className="footer">
-        <p>
-          HalfPass · Caatinga Bounties, Zero-Knowledge &amp; Privacy track · GPL-3.0
-        </p>
-        <p className="muted">
-          Testnet demo with a single-party development trusted setup. Read <code>docs/THREAT_MODEL.md</code> before any production
-          use.
-        </p>
-      </footer>
-    </div>
+          <section className="ledger" aria-labelledby="ledger-title">
+            <div className="ledger__intro">
+              <h2 id="ledger-title">What the blockchain knows</h2>
+              <p>
+                Every accepted proof leaves one public record: an event, a one-time nullifier and a transaction. No name, no birth
+                date, no category, and nothing that links two claims to the same person.
+              </p>
+            </div>
+            <Registry state={state} claims={claims} highlight={highlight} />
+            <ContractCard state={state} error={stateError} />
+          </section>
+        </main>
+
+        <footer className="footer">
+          <p>HalfPass, built with Caatinga for the Caatinga Bounties Zero-Knowledge &amp; Privacy track. GPL-3.0.</p>
+          <p>
+            Testnet demo with a single-party development trusted setup. Read <code>docs/THREAT_MODEL.md</code> before any production
+            use.
+          </p>
+        </footer>
+      </div>
+    </>
   );
 }
