@@ -45,11 +45,11 @@ still spent): [`upgrade-v1-to-v2.txt`](upgrade-v1-to-v2.txt).
 | lucia, event 2 ✔ | **web app, proof generated in the browser** | `78c1c9b2994c18776092bb97801b719610a2b0454d991d5143e2dd5b97fe09e5` |
 | ana, event 4 ✔ (README screenshot) | **web app, proof generated in the browser** | `fd0555325694a4fb856f664088729657c62720cd053759ce268056b4225d2583` |
 | lucia, event 4 ✔ (after a forged attempt rejected with `#7`, redesigned UI) | **web app, proof generated in the browser** | `473d4392978d9106a456ceccd338e8ccca4cd2a40d4b58b8a4db590f3fe4f2d3` |
-| claim via redesigned web app (proof in the browser), ledger 6128307 ✔ | **web app** | `500c57e2b0b2c320f35c2e2691c20f7bb881ef054b66b7be9ed582517ac53c23` |
-| claim via redesigned web app (proof in the browser), ledger 6128319 ✔ | **web app** | `0dfb8a7c821c61ab1bbd8ed59bc895e5d4086159b0715dac1e11b9132a98f01c` |
-| claim via redesigned web app (proof in the browser), ledger 6128325 ✔ | **web app** | `efc1bc1eae19c11065cf0cfee91b26182cc4ba52415389ef0ef5fee0ab4ca9f2` |
-| claim via redesigned web app (proof in the browser), ledger 6128339 ✔ | **web app** | `ebfe0e73949913f13a5e362f6899be704459577853ae433ebd39946705ebe0bc` |
-| claim via redesigned web app (proof in the browser), ledger 6128345 ✔ | **web app** | `6268ed8e9c5ed34e9268581a4a3d1241c1d1a1a8bc54a3b6764e93e5f97384cd` |
+| pedro, event 2 ✔ (after a forged attempt rejected with `#7`; replay then rejected with `#6`) | **web app, redesigned UI** | `500c57e2b0b2c320f35c2e2691c20f7bb881ef054b66b7be9ed582517ac53c23` |
+| joao, event 4 ✔ | **web app, redesigned UI** | `0dfb8a7c821c61ab1bbd8ed59bc895e5d4086159b0715dac1e11b9132a98f01c` |
+| pedro, event 4 ✔ (README screenshot run) | **web app, redesigned UI** | `efc1bc1eae19c11065cf0cfee91b26182cc4ba52415389ef0ef5fee0ab4ca9f2` |
+| ana, event 3 ✔ | **web app, redesigned UI** | `ebfe0e73949913f13a5e362f6899be704459577853ae433ebd39946705ebe0bc` |
+| lucia, event 3 ✔ (README screenshot) | **web app, redesigned UI** | `6268ed8e9c5ed34e9268581a4a3d1241c1d1a1a8bc54a3b6764e93e5f97384cd` |
 
 Events 3 and 4 were registered with `ctg invoke verifier.create_event` for the demo video.
 Relayer log (JSON lines, public data only): [`relayer.log`](relayer.log).
