@@ -1,0 +1,33 @@
+## set_root (re-issued credentials, v2 circuit)
+✔ Invoke complete
+ℹ Method: set_root
+
+## ana: prove + claim
+circuits/input.json ready: ana @ event 1 (Forró Caatinga — Recife)
+✔ Generated proof for circuit "main"
+✔ claim accepted: nullifier 2032536968011408699548467379001881121370129312980034002275506710499425961040
+recorded evidence/claims/2026-12-07T16-54-08-794Z-accepted.json
+
+## joao: prove + claim
+circuits/input.json ready: joao @ event 1 (Forró Caatinga — Recife)
+✔ Generated proof for circuit "main"
+✔ claim accepted: nullifier 6645294891647592331344211475236168138375032937117631181982539271279857720114
+recorded evidence/claims/2026-12-07T16-54-17-937Z-accepted.json
+
+## lucia: prove + claim
+circuits/input.json ready: lucia @ event 1 (Forró Caatinga — Recife)
+✔ Generated proof for circuit "main"
+✔ claim accepted: nullifier 30795016309317344113026912807248627444645518639496315220850948141102187237383
+recorded evidence/claims/2026-12-07T16-54-27-160Z-accepted.json
+
+## replay lucia's proof
+✘ claim rejected by the contract: Error(Contract, #6) AlreadyClaimed
+recorded evidence/claims/2026-12-07T16-54-30-456Z-rejected.json
+
+## forged nullifier on lucia's proof
+tampering: nullifier += 1
+✘ claim rejected by the contract: Error(Contract, #7) InvalidProof
+recorded evidence/claims/2026-12-07T16-54-31-342Z-rejected.json
+
+## claims(1)
+ℹ 3

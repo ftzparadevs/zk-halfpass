@@ -1,0 +1,17 @@
+node_modules/
+dist/
+contracts/*/target/
+contracts/*/test_snapshots/
+.env*
+!.env.example
+# Holder wallets and the issuer's private registry are secrets.
+wallets/
+issuer/private/
+public/demo-wallets/
+circuits/input.json
+# Generated: intermediate ceremony key, hasher build, web copies of artifacts.
+.artifacts/zk/*/circuit_0000.zkey
+.artifacts/hasher/hasher_js/*.cjs
+.artifacts/hasher/hasher_js/generate_witness.js
+public/zk/
+public/issuer/

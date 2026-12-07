@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.91.1
+          targets: wasm32v1-none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci --ignore-scripts
+
+      - name: Contract tests (real proofs as fixtures)
+        run: cargo test --manifest-path contracts/verifier/Cargo.toml
+
+      - name: Contract builds to WASM
+        run: cargo build --manifest-path contracts/verifier/Cargo.toml --target wasm32v1-none --release
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Core, circuit and relayer tests
+        run: npx tsx --test test/*.test.ts
+
+      - name: Web app builds
+        run: npx vite build

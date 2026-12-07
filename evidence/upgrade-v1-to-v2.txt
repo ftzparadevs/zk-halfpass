@@ -1,0 +1,26 @@
+## BEFORE upgrade (v1)
+ℹ verifier  CC4XN…WAIZ   c8cea734   ✓         fresh     —
+version(): 
+is_claimed(v1 ana nullifier): ℹ true
+root(): ℹ "14472803710482797433446343040116980442119493041500348170374661165847160032454"
+
+## ctg build verifier && ctg upgrade verifier
+✔ Contract built: verifier
+ℹ   WASM: ./contracts/verifier/target/wasm32v1-none/release/verifier.wasm
+ℹ Network: testnet (flag)
+✔ Upgrade complete
+ℹ Contract: verifier
+ℹ Contract ID: CC4XNCSBJEGE7J5SQMUXXY2XBRUQZ53PI3SDSUQDPEIS4ZXYLONJWAIZ
+ℹ WASM hash: 92f0a419f4b8112d9d00f814ec57e7b896e3cf8d5826814ccee7c7b178c12512
+ℹ Artifacts updated: /home/f0ntz/CAATINGA-BOUNTIES/zk-halfpass/caatinga.artifacts.json
+✔ Frontend env written: /home/f0ntz/CAATINGA-BOUNTIES/zk-halfpass/.env.local
+Warning: @stellar/stellar-sdk 16.4.1 is newer than the last-tested 16.0.1; binding output may differ.
+  Pin @stellar/stellar-sdk to the last-tested version in package.json, or update Caatinga fixtures after validating generate output.
+✔ Bindings generated
+ℹ   verifier → ./src/bindings/verifier
+
+## AFTER upgrade (v2)
+ℹ verifier  CC4XN…WAIZ   92f0a419   ✓         fresh     —
+version(): ℹ 2
+is_claimed(v1 ana nullifier): ℹ true   <- state survived the upgrade
+claims(1): ℹ 0

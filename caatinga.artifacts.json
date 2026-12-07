@@ -1,0 +1,49 @@
+{
+  "project": "zk-halfpass",
+  "networks": {
+    "testnet": {
+      "contracts": {
+        "verifier": {
+          "contractId": "CC4XNCSBJEGE7J5SQMUXXY2XBRUQZ53PI3SDSUQDPEIS4ZXYLONJWAIZ",
+          "wasmHash": "92f0a419f4b8112d9d00f814ec57e7b896e3cf8d5826814ccee7c7b178c12512",
+          "deployedAt": "2026-12-07T16:53:47.287Z",
+          "sourcePath": "./contracts/verifier",
+          "wasmPath": "./contracts/verifier/target/wasm32v1-none/release/verifier.wasm",
+          "dependencies": [],
+          "resolvedDeployArgs": {
+            "admin": "GA7M3SIAT46XHBWAQSA24OUHG57XCZVAEVPPZ3DBCBXMQ2XHX3NFQLHH"
+          },
+          "history": [
+            {
+              "contractId": "CC4XNCSBJEGE7J5SQMUXXY2XBRUQZ53PI3SDSUQDPEIS4ZXYLONJWAIZ",
+              "wasmHash": "c8cea734c07019c9be1d14121e1c7672e8d2bb19c21167f87af980c641fe1cf0",
+              "deployedAt": "2026-12-07T16:38:31.462Z",
+              "supersededAt": "2026-12-07T16:53:47.289Z",
+              "reason": "upgrade",
+              "upgradeType": "in-place",
+              "metadata": {
+                "rustcVersion": "rustc 1.91.1 (ed61e7d7e 2025-11-07)",
+                "caatingaVersion": "3.14.1",
+                "network": "testnet",
+                "timestamp": "2026-12-07T16:38:31.460Z",
+                "checksum": "c8cea734c07019c9be1d14121e1c7672e8d2bb19c21167f87af980c641fe1cf0"
+              }
+            }
+          ],
+          "upgradeStrategy": "in-place",
+          "metadata": {
+            "rustcVersion": "rustc 1.91.1 (ed61e7d7e 2025-11-07)",
+            "caatingaVersion": "3.14.1",
+            "network": "testnet",
+            "timestamp": "2026-12-07T16:53:47.287Z",
+            "checksum": "92f0a419f4b8112d9d00f814ec57e7b896e3cf8d5826814ccee7c7b178c12512"
+          }
+        }
+      },
+      "dependencyGraph": {
+        "verifier": []
+      }
+    }
+  },
+  "version": 2
+}

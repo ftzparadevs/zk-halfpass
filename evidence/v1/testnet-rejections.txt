@@ -1,0 +1,6 @@
+## claim replay (ana again)
+✘ claim rejected on-chain: Error(Contract, #6) AlreadyClaimed
+
+## claim tampered proof
+tampering: nullifier += 1
+✘ claim rejected on-chain: Error(Contract, #7) InvalidProof
