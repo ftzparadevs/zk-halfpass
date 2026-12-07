@@ -1,12 +1,12 @@
 # Testing
 
-**92 automated tests** in four layers, plus on-chain evidence. Every layer uses **real Groth16
+**93 automated tests** in four layers, plus on-chain evidence. Every layer uses **real Groth16
 proofs** made with the same circuit and verification key as the deployed contract. Nothing is
 stubbed at the cryptographic level.
 
 ```bash
 npm test            # contract (Rust) + core, circuit, property, relayer, UI logic (TS): 84 tests, ~15 s
-npm run test:e2e    # Chrome end-to-end: 8 tests, ~12 s (needs `npm run halfpass -- issue` once)
+npm run test:e2e    # Chrome end-to-end: 9 tests, ~13 s (needs `npm run halfpass -- issue` once)
 npm run test:all    # both
 HALFPASS_SEED=42 npx tsx --test test/property.test.ts   # property tests with another seed
 ```
@@ -28,7 +28,7 @@ CI ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)) runs every suite 
 | Core | `test/core.test.ts` | 10 | the shared specification (dates, cutoffs, field, Merkle, validation) |
 | Relayer | `test/relayer.test.ts` | 10 | every HTTP path, with no fee spent on rejections |
 | UI logic | `test/ui.test.ts` | 8 | untrusted credential files, error copy, the relayer client |
-| End-to-end | `e2e/claim.spec.ts` | 8 | the real app in Chrome: proving in the page, attacks, privacy |
+| End-to-end | `e2e/claim.spec.ts` | 9 | the real app in Chrome, desktop and phone: proving in the page, attacks, privacy, layout |
 
 ## Invalid-proof rejection (bounty requirement)
 
@@ -88,7 +88,7 @@ calculator, with every constraint checked, and asserts:
 
 The PRNG is seeded (`HALFPASS_SEED`), so any failure can be reproduced exactly.
 
-## End-to-end (8)
+## End-to-end (9)
 
 `e2e/claim.spec.ts` drives the real app in the system Chrome. The proof is generated in the page
 by snarkjs. The relayer is replaced by a mock that applies **the contract's rules**: root, event,
@@ -105,6 +105,7 @@ than localhost are blocked, so the tests are hermetic.
 | **privacy** | no request (URL or body) contains the secret or the birth date; the claim body has only `proof` + 4 signals |
 | malformed credential | hostile or invalid JSON is refused with a clear message |
 | relayer offline | the UI says so |
+| **phone, 360 px, touch** | full claim by tap; no horizontal scroll; self-hosted fonts loaded; every control ≥ 24 px tall (WCAG 2.5.8) |
 
 ## On-chain (testnet)
 

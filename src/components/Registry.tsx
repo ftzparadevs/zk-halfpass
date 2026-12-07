@@ -16,7 +16,7 @@ export function Registry({ state, claims, highlight }: { state: ChainState | nul
             <tr>
               <th scope="col">Event</th>
               <th scope="col">Ticket code</th>
-              <th scope="col">Nullifier</th>
+              <th scope="col" className="col-null">Nullifier</th>
               <th scope="col">Transaction</th>
               <th scope="col">When</th>
             </tr>
@@ -26,7 +26,7 @@ export function Registry({ state, claims, highlight }: { state: ChainState | nul
               <tr key={c.nullifier} className={c.nullifier === highlight ? "is-new" : undefined} data-testid="registry-row">
                 <td>{name(c.eventId)}</td>
                 <td className="mono code">{ticketCode(c.nullifier)}</td>
-                <td className="mono" title={c.nullifier}>
+                <td className="mono col-null" title={c.nullifier}>
                   {short(c.nullifier, 8, 6)}
                 </td>
                 <td>

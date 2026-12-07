@@ -3,7 +3,7 @@
 // mock that applies the contract's checks (root, event, cutoff, nullifier,
 // Groth16 pairing with the verification key the contract embeds), so a proof
 // the page produces is accepted here only if it would verify on-chain.
-import { test, expect, type Page, type Request } from "@playwright/test";
+import { test, expect, devices, type Page, type Request } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import * as snarkjs from "snarkjs";
 
@@ -192,4 +192,34 @@ test("relayer offline is reported, not hidden", async ({ page }) => {
   await mockRelayer(page, { offline: true });
   await page.goto("/");
   await expect(page.getByTestId("network-status")).toHaveText(/Relayer offline/);
+});
+
+test.describe("phone (360 px, touch)", () => {
+  const { viewport, userAgent, deviceScaleFactor, isMobile, hasTouch } = devices["Galaxy S8"];
+  test.use({ viewport, userAgent, deviceScaleFactor, isMobile, hasTouch });
+
+  test("full claim works with no horizontal scroll, fonts loaded and 24 px touch targets", async ({ page }) => {
+    await mockRelayer(page);
+    await page.goto("/");
+    await pick(page, "ana", 1);
+    await proveButton(page).tap();
+    await expect(page.getByTestId("proof")).toContainText("Valid proof", { timeout: 30_000 });
+    await claimButton(page).tap();
+    await expect(page.getByTestId("ticket")).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const r = await page.evaluate(() => ({
+      W: document.documentElement.clientWidth,
+      scrollW: document.documentElement.scrollWidth,
+      fonts: ["Alfa Slab One", "Atkinson Hyperlegible", "JetBrains Mono"].every((f) => document.fonts.check(`16px "${f}"`)),
+      small: [...document.querySelectorAll("button, select, a, label.toggle, label.button")]
+        .filter((e) => {
+          const b = e.getBoundingClientRect();
+          return b.width > 0 && b.height < 24;
+        })
+        .map((e) => (e.textContent ?? "").trim().slice(0, 30)),
+    }));
+    expect(r.scrollW, "no horizontal scroll").toBeLessThanOrEqual(r.W);
+    expect(r.fonts, "self-hosted fonts loaded").toBe(true);
+    expect(r.small, "touch targets under 24 px").toEqual([]);
+  });
 });

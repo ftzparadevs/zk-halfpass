@@ -951,3 +951,22 @@ th {
     transform: none;
   }
 }
+
+/* Touch targets: hash links in tables and the top bar reach 24px+ (WCAG 2.5.8). */
+.registry__table a,
+.contract__facts a,
+.topbar__link,
+.ticket__tx a {
+  display: inline-block;
+  padding: 4px 0;
+  min-height: 26px;
+}
+@media (max-width: 600px) {
+  .registry__table .col-null {
+    display: none;
+  }
+  .registry__table th,
+  .registry__table td {
+    padding: 10px 10px;
+  }
+}

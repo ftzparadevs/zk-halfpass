@@ -9,7 +9,7 @@ you study.** The proof is made in your browser in ~0.6 s and verified on-chain b
 contract, once per person per event.
 
 [![CI](https://github.com/gustavo-f0ntz/zk-halfpass/actions/workflows/ci.yml/badge.svg)](https://github.com/gustavo-f0ntz/zk-halfpass/actions/workflows/ci.yml)
-![tests](https://img.shields.io/badge/tests-92%20passing-3ddc97)
+![tests](https://img.shields.io/badge/tests-93%20passing-3ddc97)
 ![proof](https://img.shields.io/badge/Groth16-BLS12--381-f5a524)
 ![network](https://img.shields.io/badge/Stellar-testnet-7aa2f7)
 ![built with](https://img.shields.io/badge/built%20with-Caatinga-e07a5f)
@@ -57,7 +57,7 @@ different events **cannot be linked**, even by the issuer.
 | ⛓️ **On-chain verification** | Groth16 over BLS12-381, verified by Soroban with the verification key **compiled into the WASM** (`ctg zk build --embed-vk`). |
 | 🎟️ **One ticket per person per event** | A per-event nullifier is burned on claim. It is canonical mod *r*, so `n + r` replays are caught. |
 | 🧾 **No wallet needed** | A relayer pays the fee, so the holder's account never appears. It simulates first, so rejected claims cost nothing, and it cannot alter a proof. |
-| 🧪 **92 automated tests** | Contract, circuit (exact constraint lines), a 384-case circuit-vs-spec differential, relayer, UI and Chrome E2E. |
+| 🧪 **93 automated tests** | Contract, circuit (exact constraint lines), a 384-case circuit-vs-spec differential, relayer, UI and Chrome E2E. |
 | 🛠️ **Full Caatinga lifecycle** | `zk init → zk build → estimate → build → deploy → invoke → zk prove/invoke → upgrade → status`, reproducible from a clean clone. |
 
 ## Demo
@@ -143,7 +143,7 @@ git clone https://github.com/gustavo-f0ntz/zk-halfpass && cd zk-halfpass
 npm ci
 npm test                             # 84 tests: contract (Rust) + circuit, property, core, relayer, UI (TS)
 SOURCE=alice bash scripts/demo.sh    # fresh deploy + full accept/reject scenario on testnet (~3 min)
-npm run test:e2e                     # 8 Chrome end-to-end tests
+npm run test:e2e                     # 9 Chrome end-to-end tests (desktop + 360 px phone)
 ```
 
 Then open the app:
@@ -221,7 +221,7 @@ Demo holders for event 1 (10 Dec 2026; seniors must be born on or before 10 Dec 
 | Core · `core.test.ts` | 10 | dates and leap years, cutoff math, field bounds, Merkle with real Poseidon |
 | Relayer · `relayer.test.ts` | 10 | 400/409/413/422/429/502, no fee on rejections, retries, nullifier lock |
 | UI logic · `ui.test.ts` | 8 | hostile credential files, error copy, ticket codes, relayer client |
-| **E2E · `claim.spec.ts`** | 8 | real Chrome: in-page proof, attack → `#7`, replay → `#6`, age boundary, **no personal data in any request** |
+| **E2E · `claim.spec.ts`** | 9 | real Chrome (desktop + 360 px phone): in-page proof, attack → `#7`, replay → `#6`, age boundary, **no personal data in any request** |
 
 Full breakdown: [`docs/TESTING.md`](docs/TESTING.md).
 
