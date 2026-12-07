@@ -8,7 +8,7 @@ Prove you are entitled to a discount **without revealing who you are, how old yo
 you study.** The proof is made in your browser in ~0.6 s and verified on-chain by a Soroban
 contract, once per person per event.
 
-[![CI](https://github.com/gustavo-f0ntz/zk-halfpass/actions/workflows/ci.yml/badge.svg)](https://github.com/gustavo-f0ntz/zk-halfpass/actions/workflows/ci.yml)
+[![CI](https://github.com/ftzparadevs/zk-halfpass/actions/workflows/ci.yml/badge.svg)](https://github.com/ftzparadevs/zk-halfpass/actions/workflows/ci.yml)
 ![tests](https://img.shields.io/badge/tests-93%20passing-3ddc97)
 ![proof](https://img.shields.io/badge/Groth16-BLS12--381-f5a524)
 ![network](https://img.shields.io/badge/Stellar-testnet-7aa2f7)
@@ -139,7 +139,7 @@ Details: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · relayer endpoints:
 - a funded testnet identity: `stellar keys generate alice && stellar keys fund alice --network testnet`.
 
 ```bash
-git clone https://github.com/gustavo-f0ntz/zk-halfpass && cd zk-halfpass
+git clone https://github.com/ftzparadevs/zk-halfpass && cd zk-halfpass
 npm ci
 npm test                             # 84 tests: contract (Rust) + circuit, property, core, relayer, UI (TS)
 SOURCE=alice bash scripts/demo.sh    # fresh deploy + full accept/reject scenario on testnet (~3 min)
