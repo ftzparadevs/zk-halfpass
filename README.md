@@ -62,7 +62,7 @@ different events **cannot be linked**, even by the issuer.
 
 ## Demo
 
-> 🎬 **Video (≤ 3 min):** _link_. Script in [`docs/VIDEO_SCRIPT.md`](docs/VIDEO_SCRIPT.md).
+> 🎬 **Video (≤ 3 min):** [youtu.be/ATj4YBJxeeE](https://youtu.be/ATj4YBJxeeE) (2:40). Script in [`docs/VIDEO_SCRIPT.md`](docs/VIDEO_SCRIPT.md).
 
 What you will see:
 
@@ -208,7 +208,7 @@ Demo holders for event 1 (10 Dec 2026; seniors must be born on or before 10 Dec 
 | Repo with circuit, verifier and proof scripts | [`circuits/`](circuits/), [`contracts/verifier/`](contracts/verifier/src/lib.rs), [`scripts/halfpass.ts`](scripts/halfpass.ts), [`src/lib/prover.ts`](src/lib/prover.ts) |
 | Reproducible deployment instructions | [Quickstart](#quickstart), verified from a clean clone ([log](evidence/clean-clone-demo.log)) |
 | Automated invalid-proof test | 10 tests across the contract, circuit and E2E layers, listed in [`docs/TESTING.md`](docs/TESTING.md#invalid-proof-rejection-bounty-requirement). They run in CI |
-| Demo video ≤ 3 min | [Demo](#demo) |
+| Demo video ≤ 3 min | [Demo](#demo) · [YouTube](https://youtu.be/ATj4YBJxeeE) |
 | Caatinga friction log | [`docs/FRICTION_LOG.md`](docs/FRICTION_LOG.md): 15 entries (3 blocking) and what worked well |
 
 ## Tests
