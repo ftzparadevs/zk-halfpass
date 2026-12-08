@@ -81,7 +81,7 @@ What you will see:
 | In-place upgrade v1 → v2 (same ID, state kept) | [`d39b9432…`](https://stellar.expert/explorer/testnet/tx/d39b9432610ca7abb0402baaeda7592887d8845857439b96685b64c71dfa3177) |
 | In-place upgrade v2 → v3: ceremony key | [`9b671069…`](https://stellar.expert/explorer/testnet/tx/9b6710696c42e85a72f7c2b8b55515bb345927c5ca0b0b06ff99c321de6dda53) |
 | Claim accepted by v3 (after a forged attempt rejected with `#7`; the replay was then rejected with `#6`) | [`51f8aef1…`](https://stellar.expert/explorer/testnet/tx/51f8aef1f69eb2d9f656ed434e336bcf472081063a6662648a6e19fb282c0d53) |
-| Fresh deployment from a clean clone | [`CA5B2NQB…JU2X`](https://stellar.expert/explorer/testnet/contract/CA5B2NQBOMGLMPXETVCOT7BAHE7N6LW4UE5ZETTSLYQUJW5COZLFJU2X) ([log](evidence/clean-clone-demo.log)) |
+| Fresh deployment from a clean clone (ceremony key) | [`CBKUWUOU…7LHV`](https://stellar.expert/explorer/testnet/contract/CBKUWUOUD56ILTPJEOWV5O6G47X7YUJ6OAR573MJJ64ARVDCTCE47LHV) ([log](evidence/clean-clone-demo.log)) |
 | Every transaction, accepted and rejected | [`evidence/README.md`](evidence/README.md) |
 
 | Metric | Value |

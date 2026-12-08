@@ -40,7 +40,7 @@
 ℹ   main
 ℹ   Protocol required for verification: >= 27
 ℹ   testnet: protocol 30
-ℹ   mainnet: protocol unknown (RPC responded 522 <none>)
+ℹ   mainnet: protocol 30
 
 ℹ Status: ready
 ℹ Production checklist: docs/production-readiness.md
@@ -48,23 +48,20 @@
 
 == 1. Holders + issuer: credentials and the published Merkle tree (off-chain)
 issued 5 credentials
-root 38937437631670299181106872491174967971140007987411421016074993164418775939187
+root 13521586920009426155528033849946772120281738044436361650886994051994338969806
 web assets synced to public/
 
-== 2. Circuit: compile, dev ceremony, embed the verification key in the contract
+== 2. Circuit: compile, reuse the imported ceremony, embed the verification key in the contract
 ℹ Network: testnet (config)
 ⚠ `--embed-vk` writes contracts/verifier/src/vk.rs and enables the `verify_proof_embedded` entrypoint.
 ⚠ The key is compiled into the contract: run `ctg build verifier` and `ctg upgrade verifier --source <admin>` (same contractId) before `ctg zk invoke <circuit> --embed-vk`. A verifier deployed without an upgrade entrypoint needs one `ctg deploy verifier --upgrade` (new contractId) instead.
 ⚠ Prefer the dynamic VK flow (`verify_proof`) while the circuit is still changing; embedded VK suits a frozen circuit.
 ℹ Building circuit "main" with curve bls12381...
 ℹ Using cached circom v2.1.9
-ℹ Compiling /tmp/claude-1000/s/017725183113/scratchpad/clean/circuits/main.circom...
-ℹ Using cached snarkjs v0.7.5
-ℹ Using cached powers-of-tau (bls12-381, size 13)
-ℹ Running Groth16 trusted setup...
+ℹ Compiling ./circuits/main.circom...
+ℹ Reusing imported MPC ceremony artifacts (skipping dev trusted setup).
 ✔ Built circuit "main"
-⚠ Single-party development trusted setup (network: testnet). Do not use on mainnet for production.
-⚠ New proving and verification keys were generated: re-run `ctg zk prove main` before invoking.
+ℹ Using imported MPC ceremony artifacts — no dev ceremony was run.
 ℹ Network: testnet (flag)
 ℹ Estimates for verifying circuit "main" with 4 public signal(s):
 ℹ   CPU:     54,740,000 / 400,000,000 insn (13.7%)
@@ -80,7 +77,7 @@ web assets synced to public/
 ✔ Deploy complete
 
 ℹ [deployed] verifier
-ℹ   Contract ID: CA5B2NQBOMGLMPXETVCOT7BAHE7N6LW4UE5ZETTSLYQUJW5COZLFJU2X
+ℹ   Contract ID: CBKUWUOUD56ILTPJEOWV5O6G47X7YUJ6OAR573MJJ64ARVDCTCE47LHV
 ℹ Artifacts updated: caatinga.artifacts.json
 Warning: @stellar/stellar-sdk 16.4.1 is newer than the last-tested 16.0.1; binding output may differ.
   Pin @stellar/stellar-sdk to the last-tested version in package.json, or update Caatinga fixtures after validating generate output.
@@ -113,6 +110,34 @@ Warning: @stellar/stellar-sdk 16.4.1 is newer than the last-tested 16.0.1; bindi
 ℹ Method: create_event
 
 ℹ null
+ℹ Network: testnet (flag)
+✔ Invoke complete
+
+ℹ Contract: verifier
+ℹ Method: create_event
+
+ℹ null
+ℹ Network: testnet (flag)
+✔ Invoke complete
+
+ℹ Contract: verifier
+ℹ Method: create_event
+
+ℹ null
+ℹ Network: testnet (flag)
+✔ Invoke complete
+
+ℹ Contract: verifier
+ℹ Method: create_event
+
+ℹ null
+ℹ Network: testnet (flag)
+✔ Invoke complete
+
+ℹ Contract: verifier
+ℹ Method: create_event
+
+ℹ null
 
 == 5. ana (student) proves locally; Caatinga verifies it; she claims
 circuits/input.json ready: ana @ event 1 (Forró Caatinga — Recife)
@@ -123,33 +148,33 @@ circuits/input.json ready: ana @ event 1 (Forró Caatinga — Recife)
 ✔ Proof verified for circuit "main"
 
 ℹ Verifier: verifier
-ℹ Contract ID: CA5B2NQBOMGLMPXETVCOT7BAHE7N6LW4UE5ZETTSLYQUJW5COZLFJU2X
-ℹ Public signals: 13561367616232113121527032483714206859302609717628884891018151681111802034525, 38937437631670299181106872491174967971140007987411421016074993164418775939187, 1, 19661210
-✔ claim accepted: nullifier 13561367616232113121527032483714206859302609717628884891018151681111802034525
-recorded evidence/claims/2026-12-07T17-10-16-776Z-accepted.json
+ℹ Contract ID: CBKUWUOUD56ILTPJEOWV5O6G47X7YUJ6OAR573MJJ64ARVDCTCE47LHV
+ℹ Public signals: 51153918740560764635129299317822896976694516507041666074021265569478272991179, 13521586920009426155528033849946772120281738044436361650886994051994338969806, 1, 19661210
+✔ claim accepted: nullifier 51153918740560764635129299317822896976694516507041666074021265569478272991179
+recorded evidence/claims/2026-12-08T18-24-40-419Z-accepted.json
 
 == 6. Replaying the same proof -> #6 AlreadyClaimed
 ✘ claim rejected by the contract: Error(Contract, #6) AlreadyClaimed
-recorded evidence/claims/2026-12-07T17-10-20-684Z-rejected.json
+recorded evidence/claims/2026-12-08T18-24-47-554Z-rejected.json
 
 == 7. Forging a public signal -> #7 InvalidProof
 tampering: nullifier += 1
 ✘ claim rejected by the contract: Error(Contract, #7) InvalidProof
-recorded evidence/claims/2026-12-07T17-10-22-083Z-rejected.json
+recorded evidence/claims/2026-12-08T18-24-48-437Z-rejected.json
 
 == 8. joao (68) and lucia (exactly 60 on the event day) claim
 circuits/input.json ready: joao @ event 1 (Forró Caatinga — Recife)
 ℹ Using cached snarkjs v0.7.5
 ✔ Generated proof for circuit "main"
 ℹ Proof written to: .artifacts/zk/main/proof.json
-✔ claim accepted: nullifier 46923410683789170860951948254441718830190905457414561370850548863933926332354
-recorded evidence/claims/2026-12-07T17-10-24-349Z-accepted.json
+✔ claim accepted: nullifier 24317387628273493144102161427030239264063977368957321592389947548075926934251
+recorded evidence/claims/2026-12-08T18-24-50-677Z-accepted.json
 circuits/input.json ready: lucia @ event 1 (Forró Caatinga — Recife)
 ℹ Using cached snarkjs v0.7.5
 ✔ Generated proof for circuit "main"
 ℹ Proof written to: .artifacts/zk/main/proof.json
-✔ claim accepted: nullifier 49568801802637884732581989242109865131862140854877027093284528803141515006525
-recorded evidence/claims/2026-12-07T17-10-33-679Z-accepted.json
+✔ claim accepted: nullifier 4771343151048645356996499348676985077463492250077395351304821339799495286038
+recorded evidence/claims/2026-12-08T18-24-59-425Z-accepted.json
 
 == 9. maria (36) and pedro (60 one day too late) cannot even produce a proof
 circuits/input.json ready: maria @ event 1 (Forró Caatinga — Recife)
@@ -171,11 +196,11 @@ circuits/input.json ready: pedro @ event 1 (Forró Caatinga — Recife)
 ℹ Network: testnet (flag)
 ℹ CONTRACT  CONTRACT ID  WASM HASH  DEPLOYED  BINDINGS  DEPS
 ℹ ────────  ───────────  ─────────  ────────  ────────  ────
-ℹ verifier  CA5B2…JU2X   491b9cfb   ✓         fresh     —
+ℹ verifier  CBKUW…7LHV   dd64a1c2   ✓         fresh     —
 
 ℹ ZK circuits:
 ℹ   main: inputs changed
-ℹ     ceremony: dev single-party
+ℹ     ceremony: MPC (imported, verified 2026-12-08)
 ℹ     `./circuits/input.json` changed since `ctg zk prove main` was last run.
 
 Every claim attempt above is recorded in evidence/claims/.

@@ -92,10 +92,20 @@ match the embedded VK), which revealed the problem. The root was restored at `80
 Nullifiers and claims were not affected. `demo.sh` now deploys with `--force`. See friction
 log #13.
 
-## Clean-clone deployment: `CA5B2NQBOMGLMPXETVCOT7BAHE7N6LW4UE5ZETTSLYQUJW5COZLFJU2X`
+## Clean-clone deployment (2026-12-08, ceremony key): `CBKUWUOUD56ILTPJEOWV5O6G47X7YUJ6OAR573MJJ64ARVDCTCE47LHV`
+
+`git clone https://github.com/ftzparadevs/zk-halfpass` into an empty folder → `npm ci` → `SOURCE=alice bash scripts/demo.sh` (exit 0). `ctg zk build` reused the imported ceremony ("skipping dev trusted setup"), so this fresh contract embeds the same key as v3. Full log: [`clean-clone-demo.log`](clean-clone-demo.log).
+
+| Step | Tx |
+| --- | --- |
+| Create contract (the v3 WASM was already uploaded) | `70611dbe43d502cd7ba060b68a723abc3e32fb67ecbf3ebbb015b706ee77f23c` |
+| `set_root` | `8a77a19ba1f7eef969ee34383b38c23601e770ae8981be424dad478e5a69af5d` |
+| `create_event(1..6)` | `b71bd024…`, `b2bd1e50…`, `76921603…`, `2ba29368…`, `2edb2374…`, `6e46aecd…` |
+| ana ✔ (then replay `#6` and forged `#7`, both rejected) / joao ✔ / lucia ✔ | `d38aeed96f997a18eb523efe0869221f26dfa908f9c9fa7a9fbb472dadbd2a65`, `3a1b33c68ad07c5132d06f03d1bcba1bc6c12cd76b2c7528e9377f07169dcad7`, `96588bda04af3825359aca613ffaebfd8aef61eb228c0a22f2596d91fefb5ead` |
+
+## Earlier clean-clone deployment (2026-12-07, dev key): `CA5B2NQBOMGLMPXETVCOT7BAHE7N6LW4UE5ZETTSLYQUJW5COZLFJU2X`
 
 `git clone` → `npm ci` → `npm test` (64 passing at the time) → `SOURCE=alice bash scripts/demo.sh` (exit 0).
-Full log: [`clean-clone-demo.log`](clean-clone-demo.log).
 
 | Step | Tx |
 | --- | --- |
