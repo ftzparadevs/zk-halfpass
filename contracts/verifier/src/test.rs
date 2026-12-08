@@ -458,7 +458,7 @@ mod claim {
     fn version_is_exposed_for_upgrade_checks() {
         let env = Env::default();
         let c = setup(&env);
-        assert_eq!(c.version(), 2);
+        assert_eq!(c.version(), 3);
     }
 
     #[test]

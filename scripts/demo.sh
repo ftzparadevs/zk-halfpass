@@ -6,7 +6,8 @@
 # Deploys a NEW verifier with Caatinga (the contract ID is written to
 # caatinga.artifacts.json, never copied by hand), registers the issuer root and
 # the events, then exercises accepted and rejected claims. Spends testnet XLM
-# only. Never point it at mainnet: the trusted setup is a dev ceremony.
+# only. The key comes from the ceremony in docs/CEREMONY.md (one human contributor so far):
+# keep it on testnet until independent contributors have joined.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 SOURCE="${SOURCE:-alice}"
@@ -21,7 +22,7 @@ npx ctg doctor --network "$NET" --source "$SOURCE"
 step "1. Holders + issuer: credentials and the published Merkle tree (off-chain)"
 hp issue
 
-step "2. Circuit: compile, dev ceremony, embed the verification key in the contract"
+step "2. Circuit: compile, reuse the imported ceremony, embed the verification key in the contract"
 npx ctg zk build main --embed-vk
 npx ctg estimate verify main --network "$NET"
 hp sync-web

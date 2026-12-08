@@ -1,7 +1,7 @@
 {
   "circuitName": "main",
-  "inputHash": "5f942478244bb65725e23216847f28388ac1090b32a9971e5407d9cfd4e90bf0",
-  "vkHash": "0371fe5b4056e4efc088da12ccfefc69ca742788f59ced0a5eb3bd2a101a37d1",
+  "inputHash": "61f2ee4270dcddd20ace9156fe072d12a0ae57515ba4393451ff71f8ec2e912d",
+  "vkHash": "4c22f00cee209b6a8bee7d2596211e31268a1d8fef93419443be9503c1f5c0b0",
   "publicSignals": 4,
-  "generatedAt": "2026-12-07T16:58:27.786Z"
+  "generatedAt": "2026-12-08T18:19:06.439Z"
 }

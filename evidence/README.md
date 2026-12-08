@@ -57,6 +57,19 @@ still spent): [`upgrade-v1-to-v2.txt`](upgrade-v1-to-v2.txt).
 Events 3, 4 and 5 were registered with `ctg invoke verifier.create_event` for the demo video and screenshots.
 Relayer log (JSON lines, public data only): [`relayer.log`](relayer.log).
 
+### Upgrade v2 → v3 with `ctg upgrade`: key from the Stellar-beacon ceremony
+
+`ctg zk import-ceremony` + `verify-ceremony` ([`docs/CEREMONY.md`](../docs/CEREMONY.md)), then `ctg zk build --embed-vk`, `ctg build`, `ctg upgrade`. Same contract ID; WASM `92f0a419 → dd64a1c2`, `version()` `2 → 3`, `claims(5)` still `2` ([`upgrade-v2-to-v3.txt`](upgrade-v2-to-v3.txt)).
+
+| What | Tx |
+| --- | --- |
+| Upload v3 WASM | `837bd8b7dce8ab1b9ff31cbf791ccf57be083198fece4e523db518a0c083a264` |
+| `upgrade` (admin-only) | `9b6710696c42e85a72f7c2b8b55515bb345927c5ca0b0b06ff99c321de6dda53` |
+| `create_event(6)`, Bumba Meu Boi, São Luís | `cbc44559711111b1fa7ae58929d0a6a8a89fb58c58dcbbcdddad10b5651903bd` |
+| ana, event 6 ✔ (proof made with the ceremony key, after a forged attempt rejected with `#7`; the replay was then rejected with `#6`) | `51f8aef1f69eb2d9f656ed434e336bcf472081063a6662648a6e19fb282c0d53` |
+
+Log: [`testnet-v3-claims.txt`](testnet-v3-claims.txt).
+
 Rejections, all returned by the deployed contract:
 
 - CLI: replay → `#6 AlreadyClaimed`, forged nullifier → `#7 InvalidProof` ([`testnet-v2-claims.txt`](testnet-v2-claims.txt)).

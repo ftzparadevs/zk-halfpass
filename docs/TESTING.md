@@ -113,5 +113,5 @@ than localhost are blocked, so the tests are hermetic.
 
 - valid claims from the CLI, the relayer and the browser;
 - rejections returned by the deployed contract;
-- the v1 → v2 upgrade with state kept;
+- the v1 → v2 and v2 → v3 upgrades with state kept;
 - a full clean-clone deployment run with `scripts/demo.sh`.

@@ -76,9 +76,11 @@ What you will see:
 
 | | |
 | --- | --- |
-| Contract, **v2** after `ctg upgrade` | [`CC4XNCSBJEGE7J5SQMUXXY2XBRUQZ53PI3SDSUQDPEIS4ZXYLONJWAIZ`](https://stellar.expert/explorer/testnet/contract/CC4XNCSBJEGE7J5SQMUXXY2XBRUQZ53PI3SDSUQDPEIS4ZXYLONJWAIZ) |
+| Contract, **v3** after `ctg upgrade` (key from a [Stellar-beacon ceremony](docs/CEREMONY.md)) | [`CC4XNCSBJEGE7J5SQMUXXY2XBRUQZ53PI3SDSUQDPEIS4ZXYLONJWAIZ`](https://stellar.expert/explorer/testnet/contract/CC4XNCSBJEGE7J5SQMUXXY2XBRUQZ53PI3SDSUQDPEIS4ZXYLONJWAIZ) |
 | Claim with a proof made in the browser | [`473d4392…`](https://stellar.expert/explorer/testnet/tx/473d4392978d9106a456ceccd338e8ccca4cd2a40d4b58b8a4db590f3fe4f2d3) (sent right after a forged attempt that was rejected with `#7`) |
 | In-place upgrade v1 → v2 (same ID, state kept) | [`d39b9432…`](https://stellar.expert/explorer/testnet/tx/d39b9432610ca7abb0402baaeda7592887d8845857439b96685b64c71dfa3177) |
+| In-place upgrade v2 → v3: ceremony key | [`9b671069…`](https://stellar.expert/explorer/testnet/tx/9b6710696c42e85a72f7c2b8b55515bb345927c5ca0b0b06ff99c321de6dda53) |
+| Claim accepted by v3 (after a forged attempt rejected with `#7`; the replay was then rejected with `#6`) | [`51f8aef1…`](https://stellar.expert/explorer/testnet/tx/51f8aef1f69eb2d9f656ed434e336bcf472081063a6662648a6e19fb282c0d53) |
 | Fresh deployment from a clean clone | [`CA5B2NQB…JU2X`](https://stellar.expert/explorer/testnet/contract/CA5B2NQBOMGLMPXETVCOT7BAHE7N6LW4UE5ZETTSLYQUJW5COZLFJU2X) ([log](evidence/clean-clone-demo.log)) |
 | Every transaction, accepted and rejected | [`evidence/README.md`](evidence/README.md) |
 
@@ -159,7 +161,7 @@ npm run dev          # terminal 2 → http://localhost:5173
 ```bash
 npx ctg doctor --network testnet --source alice             # protocol pre-flight
 npm run halfpass -- issue                                   # demo holders + issuer tree
-npx ctg zk build main --embed-vk                            # circom + dev ceremony + src/vk.rs
+npx ctg zk build main --embed-vk                            # circom + imported ceremony + src/vk.rs
 npx ctg estimate verify main --network testnet
 npx ctg build verifier
 npx ctg deploy verifier --network testnet --source alice --force
@@ -174,7 +176,7 @@ npm run halfpass -- claim --tamper --source alice           # ✘ #7 InvalidProo
 npx ctg status --network testnet
 ```
 
-Shipping a new version on the same contract ID (how v2 was released):
+Shipping a new version on the same contract ID (how v2 and v3 were released):
 
 ```bash
 npx ctg zk build main --embed-vk && npx ctg build verifier
@@ -203,13 +205,14 @@ Demo holders for event 1 (10 Dec 2026; seniors must be born on or before 10 Dec 
 | Use Caatinga's ZK workflow (`ctg zk init`, `ctg zk build`) | Scaffolded with `ctg zk init`. Uses `zk build --embed-vk`, `zk prove`, `zk invoke`, `estimate verify`, `build`, `deploy`, `upgrade`, `invoke`/`read`, `generate`, `status`, `doctor` ([`scripts/demo.sh`](scripts/demo.sh)) |
 | Original circuit | [`circuits/main.circom`](circuits/main.circom): Merkle membership + an eligibility OR-gate + a per-event nullifier + range checks |
 | Verifier deployed to testnet with Caatinga | `ctg deploy verifier`, then `ctg upgrade verifier`. The ID is in [`caatinga.artifacts.json`](caatinga.artifacts.json) |
-| Valid proof accepted, invalid proof rejected on-chain | 20 accepted `claim` txs. The deployed contract rejected `#7`, `#6` and `#5` ([`evidence/`](evidence/README.md)) |
+| Valid proof accepted, invalid proof rejected on-chain | 21 accepted `claim` txs, the latest under the v3 ceremony key. The deployed contract rejected `#7`, `#6` and `#5` ([`evidence/`](evidence/README.md)) |
 | Threat model | [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) |
 | Repo with circuit, verifier and proof scripts | [`circuits/`](circuits/), [`contracts/verifier/`](contracts/verifier/src/lib.rs), [`scripts/halfpass.ts`](scripts/halfpass.ts), [`src/lib/prover.ts`](src/lib/prover.ts) |
 | Reproducible deployment instructions | [Quickstart](#quickstart), verified from a clean clone ([log](evidence/clean-clone-demo.log)) |
 | Automated invalid-proof test | 10 tests across the contract, circuit and E2E layers, listed in [`docs/TESTING.md`](docs/TESTING.md#invalid-proof-rejection-bounty-requirement). They run in CI |
 | Demo video ≤ 3 min | [Demo](#demo) · [YouTube](https://youtu.be/ATj4YBJxeeE) |
-| Caatinga friction log | [`docs/FRICTION_LOG.md`](docs/FRICTION_LOG.md): 15 entries (3 blocking) and what worked well |
+| Trusted setup (beyond the rules) | Two-phase ceremony with pre-announced Stellar ledger beacons, imported and checked with `ctg zk import-ceremony` / `verify-ceremony` ([`docs/CEREMONY.md`](docs/CEREMONY.md)) |
+| Caatinga friction log | [`docs/FRICTION_LOG.md`](docs/FRICTION_LOG.md): 16 entries (3 blocking) and what worked well |
 
 ## Tests
 
@@ -225,12 +228,25 @@ Demo holders for event 1 (10 Dec 2026; seniors must be born on or before 10 Dec 
 
 Full breakdown: [`docs/TESTING.md`](docs/TESTING.md).
 
+## Why this design
+
+| Choice | Why | Trade-off, and the way out |
+| --- | --- | --- |
+| **Groth16 on BLS12-381** | The smallest proof and the cheapest check: one pairing equation on Soroban's native BLS12-381 host functions (13.7% of the CPU limit). snarkjs proves it in the browser in about 0.6 s. | It needs a per-circuit trusted setup. Ours is a [ceremony sealed by Stellar ledger beacons](docs/CEREMONY.md), and it is open to more contributors. |
+| **VK compiled into the WASM** (`--embed-vk`) | A caller cannot supply their own key. Changing the key takes an admin `ctg upgrade`, and that is visible on-chain. | A new key means an upgrade. With Caatinga that is one command, and the contract ID is kept (v1 → v2 → v3). |
+| **Issuer Merkle tree, root pinned in the contract** | The holder proves membership without saying which leaf. Rotating the root revokes everyone at once, and spent nullifiers stay spent. | The issuer is trusted to attest truthfully. Next step: several issuer roots (unions, city halls), each with its own allow-list. |
+| **Nullifier = Poseidon(secret, eventId)** | One ticket per person per event. Claims for different events cannot be linked, and the issuer only sees `Poseidon(secret)`. | Losing the secret means losing the credential. That is the same as losing an ID card: the issuer re-issues it. |
+| **Relayer pays the fee** | No wallet is needed, and the holder's account never appears on-chain. It simulates first, so rejected claims cost nothing. | It can delay or drop a claim, but it cannot forge one. Anyone can run one, and holders can also submit directly. |
+| **Proving in the browser** | The secret, birth date and category never leave the device. An E2E test inspects every request to check this. | The proving key (~2 MB) downloads once and is then cached. |
+
 ## Security
 
 Read [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md). The main points:
 
-- **Dev trusted setup.** This is a testnet demo. Production needs an MPC ceremony
-  (`ctg zk import-ceremony`). Caatinga already blocks mainnet with dev artifacts.
+- **Trusted setup.** The live key (v3) comes from a ceremony imported with `ctg zk import-ceremony`
+  and checked by `ctg zk verify-ceremony`. Each phase is sealed by a Stellar mainnet ledger hash
+  that was announced before the ledger closed ([`docs/CEREMONY.md`](docs/CEREMONY.md)). There is
+  only one human contributor so far; independent contributors come before mainnet.
 - **Poseidon constants** come from circomlib (generated for BN254) and are used over the
   BLS12-381 field. `x⁵` is a permutation there (`gcd(5, r−1) = 1`, checked), but this is not a
   standardized parameter set. Regenerate the constants before production.
@@ -250,7 +266,8 @@ scripts/halfpass.ts               issuer / organizer / holder CLI      scripts/d
 relayer/                          app.ts (HTTP, tested) + server.ts (Stellar via generated bindings)
 src/                              React app: in-browser prover, claim flow, ticket, public registry
 test/  e2e/                       unit, circuit, property, relayer, UI · Playwright end-to-end
-docs/                             ARCHITECTURE · API · DESIGN · TESTING · THREAT_MODEL · FRICTION_LOG · VIDEO_SCRIPT
+docs/                             ARCHITECTURE · API · CEREMONY · DESIGN · TESTING · THREAT_MODEL · FRICTION_LOG · VIDEO_SCRIPT
+scripts/ceremony.sh  ceremony/     trusted-setup ceremony (Stellar ledger beacons) and its verification transcripts
 evidence/                         every testnet tx, upgrade before/after, clean-clone log, claim records
 caatinga.config.ts · caatinga.artifacts.json · .artifacts/zk/main/   Caatinga config, deployments, circuit artifacts
 ```

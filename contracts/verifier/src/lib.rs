@@ -90,7 +90,7 @@ const SIG_COUNT: u32 = 4;
 const NULLIFIER_TTL: u32 = 6_312_000;
 
 /// Bumped on every release so `ctg upgrade` is observable on-chain.
-const VERSION: u32 = 2;
+const VERSION: u32 = 3;
 
 #[contract]
 pub struct Groth16Verifier;

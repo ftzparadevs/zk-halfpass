@@ -1,0 +1,16 @@
+## v3 (MPC ceremony key): event 6, Bumba Meu Boi — São Luís
+### ana: proof made with the ceremony zkey
+circuits/input.json ready: ana @ event 6 (Bumba Meu Boi — São Luís)
+✔ Generated proof for circuit "main"
+ℹ Proof written to: .artifacts/zk/main/proof.json
+### forged nullifier (expect #7 InvalidProof)
+tampering: nullifier += 1
+✘ claim rejected by the contract: Error(Contract, #7) InvalidProof
+recorded evidence/claims/2026-12-08T18-19-06-903Z-rejected.json
+### honest claim (expect accepted)
+✔ claim accepted: nullifier 16096486183138166889654365976162141862425506436885281542629257474656753461557
+recorded evidence/claims/2026-12-08T18-19-07-814Z-accepted.json
+### replay (expect #6 AlreadyClaimed)
+✘ claim rejected by the contract: Error(Contract, #6) AlreadyClaimed
+recorded evidence/claims/2026-12-08T18-19-10-920Z-rejected.json
+claims(6): ℹ 1

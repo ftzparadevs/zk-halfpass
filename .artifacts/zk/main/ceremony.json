@@ -1,4 +1,38 @@
 {
-  "type": "dev-single-party",
-  "generatedAt": "2026-12-07T16:53:10.359Z"
+  "version": 2,
+  "circuitHash": "89b1adc0dc89555c0d4159931818d811579ca467f57604d5e2fc135e33bb8ad5",
+  "publicSignals": 4,
+  "source": "ceremony/work/final",
+  "artifacts": {
+    "zkey": {
+      "path": "circuit_final.zkey",
+      "sha256": "7190cef2199d89aef2a0edb0033f03b886242fd811f006d485fe3a02bd51fa80"
+    },
+    "verificationKey": {
+      "path": "verification_key.json",
+      "sha256": "4c22f00cee209b6a8bee7d2596211e31268a1d8fef93419443be9503c1f5c0b0"
+    },
+    "r1cs": {
+      "path": "main.r1cs",
+      "sha256": "bd948097f2257a97699e45f18e4448bb4c9922c7f43b183ffad4c00a25b6707b"
+    },
+    "wasm": {
+      "path": "main_js/main.wasm",
+      "sha256": "343b1257a33236224502df6a413ffe752076c70b9f8789b80be431998ca53b72"
+    },
+    "ptau": {
+      "path": "pot12_final.ptau",
+      "sha256": "af2981bdd66ab834881fe8ccc2bb4db15bb741f31e18857f915f90ab10ea8520"
+    }
+  },
+  "provenance": {
+    "sourceUrl": "https://github.com/ftzparadevs/zk-halfpass/tree/main/ceremony",
+    "ceremony": "HalfPass BLS12-381 ceremony (Stellar beacon)",
+    "participants": 1,
+    "retrievedAt": "2026-12-08T18:17:05.442Z",
+    "curve": "bls12381"
+  },
+  "generatedAt": "2026-12-08T18:17:05.442Z",
+  "verifiedAt": "2026-12-08T18:17:50.744Z",
+  "type": "mpc-multi-party"
 }

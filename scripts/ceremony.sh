@@ -61,7 +61,7 @@ case "${1:-}" in
     snark zkey verify "$R1CS" "$W/final/pot${POWER}_final.ptau" "$W/final/circuit_final.zkey" 2>&1 | tee "$T/phase2-verify.log"
     npx ctg zk import-ceremony main --ceremony "$W/final" \
       --ceremony-name "HalfPass BLS12-381 ceremony (Stellar beacon)" \
-      --participants "$(grep -c 'contribution #' "$T/phase2-verify.log" || echo 1)" \
+      --participants "${PARTICIPANTS:-1}" \
       --source-url "https://github.com/ftzparadevs/zk-halfpass/tree/main/ceremony"
     npx ctg zk verify-ceremony main 2>&1 | tee "$T/ctg-verify-ceremony.log"
     ;;

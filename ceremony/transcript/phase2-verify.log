@@ -1,0 +1,31 @@
+[32;22m[INFO]  [39;1msnarkJS[0m: Reading r1cs
+[32;22m[INFO]  [39;1msnarkJS[0m: Reading tauG1
+[32;22m[INFO]  [39;1msnarkJS[0m: Reading tauG2
+[32;22m[INFO]  [39;1msnarkJS[0m: Reading alphatauG1
+[32;22m[INFO]  [39;1msnarkJS[0m: Reading betatauG1
+[32;22m[INFO]  [39;1msnarkJS[0m: Circuit hash: 
+		f006ac97 960d3b94 b220f045 261ed3cf
+		0b1dc106 4b7ed0cf c29ff748 7b0fc9aa
+		479fff03 0b0ea4fb 65790a57 d08ba565
+		f598490a 8a741ded 76997118 1e5eaf26
+[32;22m[INFO]  [39;1msnarkJS[0m: Circuit Hash: 
+		f006ac97 960d3b94 b220f045 261ed3cf
+		0b1dc106 4b7ed0cf c29ff748 7b0fc9aa
+		479fff03 0b0ea4fb 65790a57 d08ba565
+		f598490a 8a741ded 76997118 1e5eaf26
+[32;22m[INFO]  [39;1msnarkJS[0m: -------------------------
+[32;22m[INFO]  [39;1msnarkJS[0m: contribution #2 Stellar mainnet ledger 65892503:
+		b6e93884 b437825c ad3483a9 c22a3b9f
+		a1023478 81a04f62 eed93fbf 857cc6b2
+		9c57a524 6ac1a2f2 a1b3e021 f706f0bf
+		ac9c900a c79ad0d6 cb6b7864 0cd4cd73
+[32;22m[INFO]  [39;1msnarkJS[0m: Beacon generator: a0aecb6cc1ba0d2f127dc11a6dbb7484a09030182288bd41bb0eba25f65e8a3b
+[32;22m[INFO]  [39;1msnarkJS[0m: Beacon iterations Exp: 10
+[32;22m[INFO]  [39;1msnarkJS[0m: -------------------------
+[32;22m[INFO]  [39;1msnarkJS[0m: contribution #1 Gustavo Fontes (HalfPass author):
+		1d761a1b 7e748d81 77b193b2 0783c882
+		203a8593 ce28bf51 d7c8cdbd 68b01bd3
+		717b40c5 a4be22ee 98ed54d6 345126cb
+		4911953a 59fe53fa 0e942e4b 48e361c7
+[32;22m[INFO]  [39;1msnarkJS[0m: -------------------------
+[32;22m[INFO]  [39;1msnarkJS[0m: ZKey Ok!

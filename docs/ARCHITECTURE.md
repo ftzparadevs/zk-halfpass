@@ -97,7 +97,8 @@ Cost: one `claim` uses **51.3M CPU instructions and 352 KB of memory** (measured
 `claim_fits_comfortably_in_the_transaction_budget`). Most of that is the pairing.
 
 Upgrades: `upgrade(wasm_hash)` is admin-only. v1 → v2 shipped with `ctg upgrade` on the same
-contract ID ([evidence](../evidence/upgrade-v1-to-v2.txt)).
+contract ID ([evidence](../evidence/upgrade-v1-to-v2.txt)), and v2 → v3 swapped in the key from the
+[Stellar-beacon ceremony](CEREMONY.md) ([evidence](../evidence/upgrade-v2-to-v3.txt)).
 
 ## 3. Relayer: `relayer/`
 

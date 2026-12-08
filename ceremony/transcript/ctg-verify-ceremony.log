@@ -1,0 +1,12 @@
+ℹ Verifying imported ceremony for circuit "main"...
+ℹ Using cached snarkjs v0.7.5
+ℹ Running snarkjs zkey verify (this can take a while)...
+✔ Artifact hashes match ceremony.json
+✔ snarkjs zkey verify: proving key derives from the circuit and powers-of-tau
+✔ verification_key.json matches the key exported from the zkey
+
+ℹ Provenance (as recorded at import, not independently checked):
+ℹ   Ceremony:     HalfPass BLS12-381 ceremony (Stellar beacon)
+ℹ   Source:       https://github.com/ftzparadevs/zk-halfpass/tree/main/ceremony
+ℹ   Participants: 1
+ℹ   Retrieved:    2026-12-08T18:17:05.442Z

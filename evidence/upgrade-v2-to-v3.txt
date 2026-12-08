@@ -1,0 +1,26 @@
+## BEFORE upgrade (v2, dev-ceremony key)
+ℹ verifier  CC4XN…WAIZ   92f0a419   ✓         fresh     —
+version(): ℹ 2
+claims(5): ℹ 2
+
+## ctg zk verify-ceremony main && ctg build verifier && ctg upgrade verifier
+✔ Contract built: verifier
+ℹ   WASM: ./contracts/verifier/target/wasm32v1-none/release/verifier.wasm
+ℹ Network: testnet (flag)
+✔ Upgrade complete
+ℹ Contract: verifier
+ℹ Contract ID: CC4XNCSBJEGE7J5SQMUXXY2XBRUQZ53PI3SDSUQDPEIS4ZXYLONJWAIZ
+ℹ WASM hash: dd64a1c260c540d74c6122e46e5446e5ef7aad07d844b801e7e1f4a4466d2bf6
+ℹ Artifacts updated: ./caatinga.artifacts.json
+
+✔ Frontend env written: ./.env.local
+Warning: @stellar/stellar-sdk 16.4.1 is newer than the last-tested 16.0.1; binding output may differ.
+  Pin @stellar/stellar-sdk to the last-tested version in package.json, or update Caatinga fixtures after validating generate output.
+
+✔ Bindings generated
+ℹ   verifier → ./src/bindings/verifier
+
+## AFTER upgrade (v3, MPC ceremony key)
+ℹ verifier  CC4XN…WAIZ   dd64a1c2   ✓         fresh     —
+version(): ℹ 3
+claims(5): ℹ 2

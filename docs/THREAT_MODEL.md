@@ -60,9 +60,11 @@ Merkle path bit) make the 32-bit comparator and the path selection sound.
 
 ## Limitations and assumptions (read before production)
 
-1. **Dev trusted setup.** `ctg zk build` runs a single-party Groth16 ceremony. Whoever holds that
-   toxic waste can forge proofs. Production requires an MPC ceremony imported with
-   `ctg zk import-ceremony` (Caatinga blocks mainnet with dev artifacts by default).
+1. **Trusted setup.** The deployed key (contract v3) comes from a two-phase ceremony imported with
+   `ctg zk import-ceremony`, each phase sealed by a pre-announced Stellar mainnet ledger hash
+   ([`docs/CEREMONY.md`](CEREMONY.md)). Groth16 is sound if one contribution per phase was honest.
+   So far the only human contributor is the author, so a party that distrusts the author should
+   not trust the key yet. Production needs independent contributors (one command each).
 2. **Poseidon parameters.** We reuse circomlib's Poseidon (round constants and MDS generated for
    BN254) over the BLS12-381 scalar field. The S-box `x^5` is a permutation there
    (`gcd(5, r−1) = 1`, checked), and the round numbers target a 255-bit field, but this is **not a
