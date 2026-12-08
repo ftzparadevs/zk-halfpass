@@ -17,3 +17,5 @@ public/zk/
 public/issuer/
 test-results/
 playwright-report/
+# Ceremony intermediates (the final key and ptau live in .artifacts/zk/main).
+ceremony/work/
